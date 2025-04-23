@@ -8,8 +8,8 @@ public class ListaDupla<Dado>
              where Dado : IComparable<Dado>, IRegistro
 {
   NoDuplo<Dado> primeiro, ultimo, 
-                atual;   // é usado para percorrer a lista e mostrar
-                         // o nó que está sendo visitado a cada momento
+                atual,anterior;   // é usado para percorrer a lista e mostrar
+                                  // o nó que está sendo visitado a cada momento
   int quantosNos;
   bool primeiroAcessoDoPercurso;
   int numeroDoNoAtual;    // "índice" do nó apontado por atual
@@ -85,7 +85,7 @@ public class ListaDupla<Dado>
 
   public ListaDupla()
   {
-    primeiro = ultimo = atual = null;
+    primeiro = ultimo = atual = anterior = null;
     quantosNos = numeroDoNoAtual = 0;
     primeiroAcessoDoPercurso = false;
   }
