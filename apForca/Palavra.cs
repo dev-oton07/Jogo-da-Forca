@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 public class Palavra : IComparable<Palavra>, IRegistro
 {
   // mapeamento dos campos da linha de dados do arquivo (registro de Palavra)
-  const int tamanhoPalavra = 30;
+  const int tamanhoPalavra = 29;
   const int inicioPalavra = 0;
   const int inicioDica = inicioPalavra + tamanhoPalavra;
   
@@ -21,8 +21,8 @@ public class Palavra : IComparable<Palavra>, IRegistro
     get => txtPalavra;
     set
     {
-      if (txtPalavra.Length >= 3 && txtPalavra.Length  <= 30)
-         txtPalavra = value.PadLeft(tamanhoPalavra, '0').Substring(0, tamanhoPalavra);
+      if (value.Length >= 3 && value.Length  <= 30)
+         txtPalavra = value.PadLeft(tamanhoPalavra, ' ').Substring(0, tamanhoPalavra);
       else if(txtPalavra.Length < 3)
         throw new Exception("Palavra muito pequena, insira no minimo 3 caracteres");
             else if(txtPalavra.Length > 30)
@@ -37,10 +37,8 @@ public class Palavra : IComparable<Palavra>, IRegistro
     get => dica;
     set
     {
-      if (dica.Length >= 3)
+      
         dica = value.PadRight(inicioDica, ' ').Substring(0, inicioDica);
-      else
-        throw new Exception("Dica muito pequena, insira uma dica com pelo menos 3 caracteres");
     }
   }
   

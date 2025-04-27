@@ -171,14 +171,15 @@ namespace apListaLigada
 
         private void btnEditar_Click(object sender, EventArgs e)
         {
-          // alterar a dica e guardar seu novo valor no nó exibido
-          if(txtDica.Text != "")
+            // alterar a dica e guardar seu novo valor no nó exibido
+
+            if (txtDica.Text != "") // se o txtDica não está vazio
             {
-                var novaDica = txtDica.Text;
-                lista1.Atual.Info.TxtDica = novaDica;
+                lista1[lista1.NumeroDoNoAtual].TxtDica = txtDica.Text;
+                
+                ExibirRegistroAtual();
             }
         }
-
         private void btnSair_Click(object sender, EventArgs e)
         {
           Close();
@@ -198,5 +199,15 @@ namespace apListaLigada
             {
 
             }
+
+        private void rbTras_CheckedChanged(object sender, EventArgs e)
+        {
+
         }
+
+        private void rbFrente_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
     }
