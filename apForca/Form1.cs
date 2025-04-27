@@ -68,29 +68,42 @@ namespace apListaLigada
 
         private void btnExcluir_Click(object sender, EventArgs e)
         {
-          // para o nó atualmente visitado e exibido na tela:
-          // perguntar ao usuário se realmente deseja excluir essa palavra e dica
-          // se sim, remover o nó atual da lista duplamente ligada e exibir o próximo nó
-          // se não, manter como está
-        }
+            if (txtPalavra.Text != "") //verifica se o nó é valido
+            {
+                // para o nó atualmente visitado e exibido na tela:
 
+                // perguntar ao usuário se realmente deseja excluir essa palavra e dica
+                
+                var result = MessageBox.Show(  // perguntar ao usuário se realmente deseja excluir essa palavra e dica
+                    $"Tem certeza que deseja remover a palavra {txtPalavra} e a dica {txtDica}?", //mensagem de questionamento
+                    "Deseja Excluir?", //titulo da mensagem
+                    MessageBoxButtons.YesNo, //opções de resposta
+                    MessageBoxIcon.Question //icone de pergunta
+                    );
+                if (result == DialogResult.Yes)
+                {
+                    ExibirRegistroAtual();
+                    lista1.Remover(new Palavra(txtPalavra.Text, "-")); // se sim, remover o nó atual da lista duplamente ligada e exibir o próximo nó
+                }
+                else
+                    ExibirRegistroAtual(); // se não, manter como está
+            }
+        }
         private void FrmAlunos_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (dlgSalvar.ShowDialog() == DialogResult.OK)
+            if (dlgSalvar.ShowDialog() == DialogResult.OK) // solicitar ao usuário que escolha o arquivo de saída
             {
-                lista1.GravarDados(dlgSalvar.FileName);
+                lista1.GravarDados(dlgSalvar.FileName); // percorrer a lista ligada e gravar seus dados no arquivo de saída
             }
 
-            // solicitar ao usuário que escolha o arquivo de saída
-            // percorrer a lista ligada e gravar seus dados no arquivo de saída
         }
 
         private void ExibirDados(ListaDupla<Palavra> aLista, ListBox lsb, Direcao qualDirecao)
         {
           lsb.Items.Clear();
           var dadosDaLista = aLista.Listagem(qualDirecao);
-          foreach (Palavra aluno in dadosDaLista)
-            lsb.Items.Add(aluno);
+          foreach (Palavra palavra in dadosDaLista)
+            lsb.Items.Add(palavra);
         }
 
         private void tabControl1_Enter(object sender, EventArgs e)
@@ -112,7 +125,7 @@ namespace apListaLigada
         {
             FazerLeitura(ref lista1);   // fazer a leitura do arquivo escolhido pelo usuário e armazená-lo na lista1
             lista1.PosicionarNoInicio();// posicionar o ponteiro atual no início da lista duplamente ligada
-            ExibirRegistroAtual();       // Exibir o Registro Atual;
+            ExibirRegistroAtual();       // Exibir o Registro Atual
         }
 
         private void btnInicio_Click(object sender, EventArgs e)
@@ -123,32 +136,47 @@ namespace apListaLigada
 
         private void btnAnterior_Click(object sender, EventArgs e)
         {
-          // Retroceder o ponteiro atual para o nó imediatamente anterior 
-          // Exibir o Registro Atual;
+            lista1.Retroceder();// Retroceder o ponteiro atual para o nó imediatamente anterior 
+            ExibirRegistroAtual(); // Exibir o Registro Atual
         }
 
         private void btnProximo_Click(object sender, EventArgs e)
         {
-          // Retroceder o ponteiro atual para o nó seguinte 
-          // Exibir o Registro Atual;
+            lista1.Avancar(); // Retroceder o ponteiro atual para o nó seguinte
+            ExibirRegistroAtual(); // Exibir o Registro Atual
         }
 
         private void btnFim_Click(object sender, EventArgs e)
         {
-          // posicionar o ponteiro atual no último nó da lista 
-          // Exibir o Registro Atual;
+            lista1.PosicionarNoFinal(); // posicionar o ponteiro atual no último nó da lista 
+            ExibirRegistroAtual(); // Exibir o Registro Atual
+                                   
+
         }
 
         private void ExibirRegistroAtual()
         {
-          // se a lista não está vazia:
-          // acessar o nó atual e exibir seus campos em txtDica e txtPalavra
-          // atualizar no status bar o número do registro atual / quantos nós na lista
+
+            if (!lista1.EstaVazia) // se a lista não está vazia:
+            {
+                // acessar o nó atual e exibir seus campos em txtDica e txtPalavra
+                var palavraAtual = lista1[lista1.NumeroDoNoAtual];
+                txtPalavra.Text = palavraAtual.TxtPalavra;
+                txtDica.Text = palavraAtual.TxtDica;
+                
+                slRegistro.Text = $"Registro: {lista1.NumeroDoNoAtual + 1}/{lista1.QuantosNos}"; // atualizar no status bar o número do registro atual / quantos nós na lista
+            }
+            
         }
 
         private void btnEditar_Click(object sender, EventArgs e)
         {
           // alterar a dica e guardar seu novo valor no nó exibido
+          if(txtDica.Text != "")
+            {
+                var novaDica = txtDica.Text;
+                lista1.Atual.Info.TxtDica = novaDica;
+            }
         }
 
         private void btnSair_Click(object sender, EventArgs e)

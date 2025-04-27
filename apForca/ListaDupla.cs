@@ -16,34 +16,52 @@ public class ListaDupla<Dado>
 
   public void PosicionarNoInicio()
   {
-    //  codificar
-  }
+        atual = primeiro;
+        numeroDoNoAtual = 0;
+    }
 
   public void PosicionarNoFinal()
   {
-    //  codificar
-  }
+        atual = ultimo;
+        numeroDoNoAtual = quantosNos - 1;
+    }
 
   public void Avancar()
   {
-    //  codificar
-  }
+        if (atual != ultimo)
+        {
+            atual = atual.Prox;
+            numeroDoNoAtual++;
+        }
+    }
 
   public void Retroceder()
   {
-    //  codificar
-  }
+        if (atual != primeiro)
+        {
+            atual = atual.Ant;
+            numeroDoNoAtual--;
+        }
+    }
 
   public void PosicionarEm(int indice)
   {
-    // fica para vocês fazerem
+        // fica para vocês fazerem
 
-    // verificar se indice é válido ( >= 0 && < quantosNos)
-    // se for valido:
-    //    atual aponta o primeiro nó;
-    //    percorre "indice" nós com o ponteiro atual sequencial
-    //      atualiza a variável numeroDoNoAtual
-  }
+        if (indice >= 0 && indice < quantosNos) // verificar se indice é válido 
+        {
+            // se for valido:
+            atual = primeiro; //    atual aponta o primeiro nó;
+            numeroDoNoAtual = 0;
+
+            while (numeroDoNoAtual != indice) //percorre "indice" nós com o ponteiro atual sequencial
+            {
+                atual = atual.Prox;
+                numeroDoNoAtual += 1;
+            }
+            numeroDoNoAtual = indice;
+        } 
+    }
 
   public Dado this[int indice]
   {

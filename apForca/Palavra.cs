@@ -32,7 +32,7 @@ public class Palavra : IComparable<Palavra>, IRegistro
     }
   }
 
-  public string Dica 
+  public string TxtDica 
   { 
     get => dica;
     set
@@ -48,13 +48,13 @@ public class Palavra : IComparable<Palavra>, IRegistro
   public Palavra(string linhaDeDados)
   {
     TxtPalavra = linhaDeDados.Substring(inicioPalavra, tamanhoPalavra);
-    Dica = linhaDeDados.Substring(inicioDica);
+    TxtDica = linhaDeDados.Substring(inicioDica);
     
   }
   public Palavra(string txtPalavra, string dica)
   {
     TxtPalavra = txtPalavra;
-    Dica = dica;
+    TxtDica = dica;
     
   }
 
