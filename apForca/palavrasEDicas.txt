@@ -1,4 +1,4 @@
-abacate                      Fruta tropical rica em nutrientes
+abacate                      Fruta verde e com caroço grande
 computador                   Máquina usada para processar dados
 guitarra                     Instrumento musical de cordas
 biblioteca                   Lugar onde se guardam livros
@@ -33,7 +33,7 @@ cinema                       Local para assistir filmes
 helicoptero                  Meio de transporte aéreo
 deserto                      Região árida e seca
 lagarta                      Fase larval de insetos
-papiro                        Antigo material de escrita
+papiro                       Antigo material de escrita
 samurai                      Guerreiro japonês
 cristal                      Estrutura sólida e ordenada
 ferro                        Metal resistente

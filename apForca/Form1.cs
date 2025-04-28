@@ -6,20 +6,20 @@ using System.Windows.Forms;
 
 namespace apListaLigada
 {
-  public partial class FrmForca : Form
-  {
-    ListaDupla<Palavra> lista1;
-
-    public FrmForca()
+    public partial class FrmForca : Form
     {
-      InitializeComponent();
-    }
+        ListaDupla<Palavra> lista1;
+
+        public FrmForca()
+        {
+            InitializeComponent();
+        }
 
         private void btnLerArquivo1_Click(object sender, EventArgs e)
         {
 
         }
-      
+
         private void FazerLeitura(ref ListaDupla<Palavra> qualLista)
         {
             qualLista = new ListaDupla<Palavra>();  // instanciar a lista de palavras e dicas
@@ -55,12 +55,12 @@ namespace apListaLigada
         private void btnBuscar_Click(object sender, EventArgs e)
         {
             if (txtPalavra.Text != "")   // se a palavra digitada não é vazia:
-            { 
+            {
                 var palavraProc = new Palavra(txtPalavra.Text, " "); // criar um objeto da classe de Palavra e Dica para busca
                 if (!lista1.Existe(palavraProc))// se a palavra existe na lista1, posicionar o ponteiro atual nesse nó e exibir o registro atual
 
                     MessageBox.Show("Palavra não encontrada!"); // senão, avisar usuário que a palavra não existe
-                else     
+                else
                     ExibirRegistroAtual(); // exibir o nó atual
             }
 
@@ -73,7 +73,7 @@ namespace apListaLigada
                 // para o nó atualmente visitado e exibido na tela:
 
                 // perguntar ao usuário se realmente deseja excluir essa palavra e dica
-                
+
                 var result = MessageBox.Show(  // perguntar ao usuário se realmente deseja excluir essa palavra e dica
                     $"Tem certeza que deseja remover a palavra {txtPalavra} e a dica {txtDica}?", //mensagem de questionamento
                     "Deseja Excluir?", //titulo da mensagem
@@ -100,25 +100,25 @@ namespace apListaLigada
 
         private void ExibirDados(ListaDupla<Palavra> aLista, ListBox lsb, Direcao qualDirecao)
         {
-          lsb.Items.Clear();
-          var dadosDaLista = aLista.Listagem(qualDirecao);
-          foreach (Palavra palavra in dadosDaLista)
-            lsb.Items.Add(palavra);
+            lsb.Items.Clear();
+            var dadosDaLista = aLista.Listagem(qualDirecao);
+            foreach (Palavra palavra in dadosDaLista)
+                lsb.Items.Add(palavra);
         }
 
         private void tabControl1_Enter(object sender, EventArgs e)
         {
-          rbFrente.PerformClick();
+            rbFrente.PerformClick();
         }
 
         private void rbFrente_Click(object sender, EventArgs e)
         {
-          ExibirDados(lista1, lsbDados, Direcao.paraFrente);
+            
         }
 
         private void rbTras_Click(object sender, EventArgs e)
         {
-          ExibirDados(lista1, lsbDados, Direcao.paraTras);
+            
         }
 
         private void FrmAlunos_Load(object sender, EventArgs e)
@@ -150,8 +150,6 @@ namespace apListaLigada
         {
             lista1.PosicionarNoFinal(); // posicionar o ponteiro atual no último nó da lista 
             ExibirRegistroAtual(); // Exibir o Registro Atual
-                                   
-
         }
 
         private void ExibirRegistroAtual()
@@ -163,10 +161,10 @@ namespace apListaLigada
                 var palavraAtual = lista1[lista1.NumeroDoNoAtual];
                 txtPalavra.Text = palavraAtual.TxtPalavra;
                 txtDica.Text = palavraAtual.TxtDica;
-                
+
                 slRegistro.Text = $"Registro: {lista1.NumeroDoNoAtual + 1}/{lista1.QuantosNos}"; // atualizar no status bar o número do registro atual / quantos nós na lista
             }
-            
+
         }
 
         private void btnEditar_Click(object sender, EventArgs e)
@@ -176,13 +174,13 @@ namespace apListaLigada
             if (txtDica.Text != "") // se o txtDica não está vazio
             {
                 lista1[lista1.NumeroDoNoAtual].TxtDica = txtDica.Text;
-                
+
                 ExibirRegistroAtual();
             }
         }
         private void btnSair_Click(object sender, EventArgs e)
         {
-          Close();
+            Close();
         }
 
         private void btnCancelar_Click(object sender, EventArgs e)
@@ -190,24 +188,14 @@ namespace apListaLigada
 
         }
 
-            private void txtPalavra_TextChanged(object sender, EventArgs e)
-            {
-
-            }
-
-            private void label1_Click(object sender, EventArgs e)
-            {
-
-            }
-
         private void rbTras_CheckedChanged(object sender, EventArgs e)
         {
-
+            ExibirDados(lista1, lsbDados, Direcao.paraTras);
         }
 
         private void rbFrente_CheckedChanged(object sender, EventArgs e)
         {
-
+            ExibirDados(lista1, lsbDados, Direcao.paraFrente);
         }
     }
-    }
+}

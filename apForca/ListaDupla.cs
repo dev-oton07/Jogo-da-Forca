@@ -134,6 +134,7 @@ public class ListaDupla<Dado>
 
     novoNo.Prox = primeiro;
     primeiro    = novoNo;
+    anterior = null;
     quantosNos++;
   }
 
@@ -142,9 +143,15 @@ public class ListaDupla<Dado>
     var novoNo = new NoDuplo<Dado>(novoDado);
 
     if (EstaVazia)
-      primeiro = novoNo;
+    {
+         primeiro = novoNo;
+         anterior = null;
+    }
     else
-      ultimo.Prox = novoNo;
+    {
+        ultimo.Prox = novoNo;
+        novoNo.Ant = ultimo;
+    }
 
     ultimo = novoNo;
     quantosNos++;
@@ -152,17 +159,23 @@ public class ListaDupla<Dado>
 
   public void InserirAposFim(NoDuplo<Dado> noExistente)
   {
-    if (noExistente != null)
-    {
-      if (EstaVazia)
-        primeiro = noExistente;
-      else
-        ultimo.Prox = noExistente;
+        if (noExistente != null)
+        {
+            if (EstaVazia) 
+            { 
+                primeiro = noExistente;
+                anterior = null; 
+            }
+            else
+            {
+                ultimo.Prox = noExistente;
+                noExistente = ultimo;
+            }
 
-      ultimo = noExistente;
-      noExistente.Prox = null;
-      quantosNos++;
-    }
+            ultimo = noExistente;
+            noExistente.Prox = null;
+            quantosNos++;
+        }
   }
 
   public bool Existe(Dado outroProcurado)
