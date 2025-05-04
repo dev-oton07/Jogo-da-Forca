@@ -1,4 +1,4 @@
-abacate                      Fruta verde e com caroço grande
+abacate                      Fruta verde com caroço grande
 computador                   Máquina usada para processar dados
 guitarra                     Instrumento musical de cordas
 biblioteca                   Lugar onde se guardam livros
@@ -24,7 +24,7 @@ pintura                      Obra artística
 espelho                      Objeto que reflete imagens
 camaleao                     Réptil que muda de cor
 vulcao                       Montanha que expele lava
-diamante                     Pedra preciosa brilhante
+diamante                     Pedra preciosa brilhante e resistente
 caravela                     Antigo navio de exploração
 microfone                    Aparelho para amplificar voz
 tornado                      Fenômeno meteorológico intenso
@@ -47,3 +47,4 @@ cometa                       Corpo celeste com cauda
 teclado                      Dispositivo de entrada de dados
 caverna                      Formação natural subterrânea
 gladiador                    Lutador da Roma antiga
+zebra                        Animal listrado

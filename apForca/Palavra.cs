@@ -22,7 +22,7 @@ public class Palavra : IComparable<Palavra>, IRegistro
     set
     {
       if (value.Length >= 3 && value.Length  <= 30)
-         txtPalavra = value.Substring(0, value.Length).Trim();
+         txtPalavra = value.Substring(0, value.Length).PadRight(tamanhoPalavra, ' ');
       else if(txtPalavra.Length < 3)
         throw new Exception("Palavra muito pequena, insira no minimo 3 caracteres");
             else if(txtPalavra.Length > 30)
@@ -66,7 +66,7 @@ public class Palavra : IComparable<Palavra>, IRegistro
 
   public string FormatoDeArquivo()
   {
-    return $"{txtPalavra.PadRight(tamanhoPalavra, ' ')}{dica}";
+    return $"{txtPalavra}{dica}";
   }
 
 }

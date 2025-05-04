@@ -82,7 +82,7 @@ namespace apListaLigada
                     );
                 if (result == DialogResult.Yes)
                 {
-                    ExibirRegistroAtual();
+                    
                     lista1.Remover(new Palavra(txtPalavra.Text, "-")); // se sim, remover o nó atual da lista duplamente ligada e exibir o próximo nó
                 }
                 else
