@@ -197,5 +197,70 @@ namespace apListaLigada
         {
             ExibirDados(lista1, lsbDados, Direcao.paraFrente);
         }
+
+        private void tpForca_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void forca_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void adivinhe_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void nome_lbl_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button13_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cabecaNaoMorta_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void corpo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void maoDireita_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void peDireito_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
