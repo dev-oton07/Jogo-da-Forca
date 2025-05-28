@@ -57,39 +57,25 @@
             this.rbFrente = new System.Windows.Forms.RadioButton();
             this.lsbDados = new System.Windows.Forms.ListBox();
             this.tpForca = new System.Windows.Forms.TabPage();
-            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
-            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.slRegistro = new System.Windows.Forms.ToolStripStatusLabel();
-            this.forca_lbl = new System.Windows.Forms.Label();
-            this.adivinhe_lbl = new System.Windows.Forms.Label();
-            this.nome_lbl = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.A_btn = new System.Windows.Forms.Button();
-            this.B_btn = new System.Windows.Forms.Button();
-            this.C_btn = new System.Windows.Forms.Button();
-            this.D_btn = new System.Windows.Forms.Button();
-            this.E_btn = new System.Windows.Forms.Button();
-            this.F_btn = new System.Windows.Forms.Button();
-            this.G_btn = new System.Windows.Forms.Button();
-            this.H_btn = new System.Windows.Forms.Button();
-            this.I_btn = new System.Windows.Forms.Button();
-            this.J_btn = new System.Windows.Forms.Button();
-            this.K_btn = new System.Windows.Forms.Button();
-            this.L_btn = new System.Windows.Forms.Button();
-            this.M_btn = new System.Windows.Forms.Button();
-            this.Z_btn = new System.Windows.Forms.Button();
-            this.Y_btn = new System.Windows.Forms.Button();
-            this.X_btn = new System.Windows.Forms.Button();
-            this.W_btn = new System.Windows.Forms.Button();
-            this.V_btn = new System.Windows.Forms.Button();
-            this.U_btn = new System.Windows.Forms.Button();
-            this.T_btn = new System.Windows.Forms.Button();
-            this.S_btn = new System.Windows.Forms.Button();
-            this.R_btn = new System.Windows.Forms.Button();
-            this.Q_btn = new System.Windows.Forms.Button();
-            this.P_btn = new System.Windows.Forms.Button();
-            this.O_btn = new System.Windows.Forms.Button();
-            this.N_btn = new System.Windows.Forms.Button();
+            this.peDireito = new System.Windows.Forms.PictureBox();
+            this.peEsquerdo = new System.Windows.Forms.PictureBox();
+            this.pelvis = new System.Windows.Forms.PictureBox();
+            this.maoEsquerda = new System.Windows.Forms.PictureBox();
+            this.maoDireita = new System.Windows.Forms.PictureBox();
+            this.corpo = new System.Windows.Forms.PictureBox();
+            this.queixo = new System.Windows.Forms.PictureBox();
+            this.cabecaNaoMorta = new System.Windows.Forms.PictureBox();
+            this.iniciar_btn = new System.Windows.Forms.Button();
+            this.tempo_lbl = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.dica_chk = new System.Windows.Forms.CheckBox();
+            this.erros_lbl = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.pontos_lbl = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.dica_lbl = new System.Windows.Forms.Label();
+            this.dica = new System.Windows.Forms.Label();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.espaço_btn = new System.Windows.Forms.Button();
             this.traço_btn = new System.Windows.Forms.Button();
             this.Ú_btn = new System.Windows.Forms.Button();
@@ -103,27 +89,36 @@
             this.Â_btn = new System.Windows.Forms.Button();
             this.Á_btn = new System.Windows.Forms.Button();
             this.Ç_btn = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.dica = new System.Windows.Forms.Label();
-            this.dica_lbl = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.pontos_lbl = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.erros_lbl = new System.Windows.Forms.Label();
-            this.dica_chk = new System.Windows.Forms.CheckBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.tempo_lbl = new System.Windows.Forms.Label();
-            this.iniciar_btn = new System.Windows.Forms.Button();
-            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.peDireito = new System.Windows.Forms.PictureBox();
-            this.peEsquerdo = new System.Windows.Forms.PictureBox();
-            this.pelvis = new System.Windows.Forms.PictureBox();
-            this.maoEsquerda = new System.Windows.Forms.PictureBox();
-            this.maoDireita = new System.Windows.Forms.PictureBox();
-            this.corpo = new System.Windows.Forms.PictureBox();
-            this.queixo = new System.Windows.Forms.PictureBox();
-            this.cabecaNaoMorta = new System.Windows.Forms.PictureBox();
+            this.Z_btn = new System.Windows.Forms.Button();
+            this.Y_btn = new System.Windows.Forms.Button();
+            this.X_btn = new System.Windows.Forms.Button();
+            this.W_btn = new System.Windows.Forms.Button();
+            this.V_btn = new System.Windows.Forms.Button();
+            this.U_btn = new System.Windows.Forms.Button();
+            this.T_btn = new System.Windows.Forms.Button();
+            this.S_btn = new System.Windows.Forms.Button();
+            this.R_btn = new System.Windows.Forms.Button();
+            this.Q_btn = new System.Windows.Forms.Button();
+            this.P_btn = new System.Windows.Forms.Button();
+            this.O_btn = new System.Windows.Forms.Button();
+            this.N_btn = new System.Windows.Forms.Button();
+            this.M_btn = new System.Windows.Forms.Button();
+            this.L_btn = new System.Windows.Forms.Button();
+            this.K_btn = new System.Windows.Forms.Button();
+            this.J_btn = new System.Windows.Forms.Button();
+            this.I_btn = new System.Windows.Forms.Button();
+            this.H_btn = new System.Windows.Forms.Button();
+            this.G_btn = new System.Windows.Forms.Button();
+            this.F_btn = new System.Windows.Forms.Button();
+            this.E_btn = new System.Windows.Forms.Button();
+            this.D_btn = new System.Windows.Forms.Button();
+            this.C_btn = new System.Windows.Forms.Button();
+            this.B_btn = new System.Windows.Forms.Button();
+            this.A_btn = new System.Windows.Forms.Button();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.nome_lbl = new System.Windows.Forms.Label();
+            this.adivinhe_lbl = new System.Windows.Forms.Label();
+            this.forca_lbl = new System.Windows.Forms.Label();
             this.forca_9 = new System.Windows.Forms.PictureBox();
             this.forca_8 = new System.Windows.Forms.PictureBox();
             this.forca_5 = new System.Windows.Forms.PictureBox();
@@ -131,15 +126,16 @@
             this.forca_3 = new System.Windows.Forms.PictureBox();
             this.forca_2 = new System.Windows.Forms.PictureBox();
             this.forca_1 = new System.Windows.Forms.PictureBox();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.slRegistro = new System.Windows.Forms.ToolStripStatusLabel();
+            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.toolStrip1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tpCadastro.SuspendLayout();
             this.tpListagem.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.tpForca.SuspendLayout();
-            this.statusStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.peDireito)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.peEsquerdo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pelvis)).BeginInit();
@@ -148,6 +144,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.corpo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.queixo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cabecaNaoMorta)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_5)).BeginInit();
@@ -155,6 +152,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.forca_3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_1)).BeginInit();
+            this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // label2
@@ -356,15 +354,16 @@
             this.label1.Size = new System.Drawing.Size(61, 17);
             this.label1.TabIndex = 5;
             this.label1.Text = "Palavra:";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // tpListagem
             // 
             this.tpListagem.Controls.Add(this.groupBox1);
             this.tpListagem.Controls.Add(this.lsbDados);
-            this.tpListagem.Location = new System.Drawing.Point(4, 22);
+            this.tpListagem.Location = new System.Drawing.Point(4, 26);
             this.tpListagem.Name = "tpListagem";
             this.tpListagem.Padding = new System.Windows.Forms.Padding(3);
-            this.tpListagem.Size = new System.Drawing.Size(819, 473);
+            this.tpListagem.Size = new System.Drawing.Size(819, 469);
             this.tpListagem.TabIndex = 1;
             this.tpListagem.Text = "Listagem";
             this.tpListagem.UseVisualStyleBackColor = true;
@@ -496,332 +495,209 @@
             this.tpForca.UseVisualStyleBackColor = true;
             this.tpForca.Click += new System.EventHandler(this.tpForca_Click);
             // 
-            // statusStrip1
-            // 
-            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripStatusLabel1,
-            this.slRegistro});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 560);
-            this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(844, 22);
-            this.statusStrip1.TabIndex = 23;
-            this.statusStrip1.Text = "statusStrip1";
-            // 
-            // toolStripStatusLabel1
-            // 
-            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            this.toolStripStatusLabel1.Size = new System.Drawing.Size(69, 17);
-            this.toolStripStatusLabel1.Text = "Mensagem:";
-            // 
-            // slRegistro
-            // 
-            this.slRegistro.Name = "slRegistro";
-            this.slRegistro.Size = new System.Drawing.Size(70, 17);
-            this.slRegistro.Text = "Registro:0/0";
-            // 
-            // forca_lbl
-            // 
-            this.forca_lbl.AutoSize = true;
-            this.forca_lbl.Font = new System.Drawing.Font("Curlz MT", 50.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.forca_lbl.ForeColor = System.Drawing.SystemColors.MenuHighlight;
-            this.forca_lbl.Location = new System.Drawing.Point(501, 3);
-            this.forca_lbl.Name = "forca_lbl";
-            this.forca_lbl.Size = new System.Drawing.Size(198, 89);
-            this.forca_lbl.TabIndex = 7;
-            this.forca_lbl.Text = "Forca!";
-            this.forca_lbl.Click += new System.EventHandler(this.forca_Click);
-            // 
-            // adivinhe_lbl
-            // 
-            this.adivinhe_lbl.AutoSize = true;
-            this.adivinhe_lbl.Font = new System.Drawing.Font("Arial", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.adivinhe_lbl.ForeColor = System.Drawing.Color.Blue;
-            this.adivinhe_lbl.Location = new System.Drawing.Point(482, 82);
-            this.adivinhe_lbl.Name = "adivinhe_lbl";
-            this.adivinhe_lbl.Size = new System.Drawing.Size(244, 32);
-            this.adivinhe_lbl.TabIndex = 8;
-            this.adivinhe_lbl.Text = "Adivinhe a palavra!";
-            this.adivinhe_lbl.Click += new System.EventHandler(this.label3_Click);
-            // 
-            // nome_lbl
-            // 
-            this.nome_lbl.AutoSize = true;
-            this.nome_lbl.Location = new System.Drawing.Point(412, 147);
-            this.nome_lbl.Name = "nome_lbl";
-            this.nome_lbl.Size = new System.Drawing.Size(79, 17);
-            this.nome_lbl.TabIndex = 9;
-            this.nome_lbl.Text = "Seu nome:";
-            this.nome_lbl.Click += new System.EventHandler(this.nome_lbl_Click);
-            // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(495, 143);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(240, 24);
-            this.textBox1.TabIndex = 10;
-            // 
-            // A_btn
-            // 
-            this.A_btn.BackColor = System.Drawing.Color.White;
-            this.A_btn.Location = new System.Drawing.Point(334, 190);
-            this.A_btn.Name = "A_btn";
-            this.A_btn.Size = new System.Drawing.Size(31, 31);
-            this.A_btn.TabIndex = 11;
-            this.A_btn.Text = "A";
-            this.A_btn.UseVisualStyleBackColor = false;
-            this.A_btn.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // B_btn
-            // 
-            this.B_btn.BackColor = System.Drawing.Color.White;
-            this.B_btn.Location = new System.Drawing.Point(371, 190);
-            this.B_btn.Name = "B_btn";
-            this.B_btn.Size = new System.Drawing.Size(31, 31);
-            this.B_btn.TabIndex = 12;
-            this.B_btn.Text = "B";
-            this.B_btn.UseVisualStyleBackColor = false;
-            this.B_btn.Click += new System.EventHandler(this.button1_Click_1);
-            // 
-            // C_btn
-            // 
-            this.C_btn.BackColor = System.Drawing.Color.White;
-            this.C_btn.Location = new System.Drawing.Point(408, 190);
-            this.C_btn.Name = "C_btn";
-            this.C_btn.Size = new System.Drawing.Size(31, 31);
-            this.C_btn.TabIndex = 13;
-            this.C_btn.Text = "C";
-            this.C_btn.UseVisualStyleBackColor = false;
-            // 
-            // D_btn
-            // 
-            this.D_btn.BackColor = System.Drawing.Color.White;
-            this.D_btn.Location = new System.Drawing.Point(445, 190);
-            this.D_btn.Name = "D_btn";
-            this.D_btn.Size = new System.Drawing.Size(31, 31);
-            this.D_btn.TabIndex = 14;
-            this.D_btn.Text = "D";
-            this.D_btn.UseVisualStyleBackColor = false;
-            // 
-            // E_btn
-            // 
-            this.E_btn.BackColor = System.Drawing.Color.White;
-            this.E_btn.Location = new System.Drawing.Point(482, 190);
-            this.E_btn.Name = "E_btn";
-            this.E_btn.Size = new System.Drawing.Size(31, 31);
-            this.E_btn.TabIndex = 15;
-            this.E_btn.Text = "E";
-            this.E_btn.UseVisualStyleBackColor = false;
-            // 
-            // F_btn
-            // 
-            this.F_btn.BackColor = System.Drawing.Color.White;
-            this.F_btn.Location = new System.Drawing.Point(519, 190);
-            this.F_btn.Name = "F_btn";
-            this.F_btn.Size = new System.Drawing.Size(31, 31);
-            this.F_btn.TabIndex = 16;
-            this.F_btn.Text = "F";
-            this.F_btn.UseVisualStyleBackColor = false;
-            // 
-            // G_btn
-            // 
-            this.G_btn.BackColor = System.Drawing.Color.White;
-            this.G_btn.Location = new System.Drawing.Point(556, 190);
-            this.G_btn.Name = "G_btn";
-            this.G_btn.Size = new System.Drawing.Size(31, 31);
-            this.G_btn.TabIndex = 17;
-            this.G_btn.Text = "G";
-            this.G_btn.UseVisualStyleBackColor = false;
-            // 
-            // H_btn
-            // 
-            this.H_btn.BackColor = System.Drawing.Color.White;
-            this.H_btn.Location = new System.Drawing.Point(593, 190);
-            this.H_btn.Name = "H_btn";
-            this.H_btn.Size = new System.Drawing.Size(31, 31);
-            this.H_btn.TabIndex = 18;
-            this.H_btn.Text = "H";
-            this.H_btn.UseVisualStyleBackColor = false;
-            // 
-            // I_btn
-            // 
-            this.I_btn.BackColor = System.Drawing.Color.White;
-            this.I_btn.Location = new System.Drawing.Point(630, 190);
-            this.I_btn.Name = "I_btn";
-            this.I_btn.Size = new System.Drawing.Size(31, 31);
-            this.I_btn.TabIndex = 19;
-            this.I_btn.Text = "I";
-            this.I_btn.UseVisualStyleBackColor = false;
-            // 
-            // J_btn
-            // 
-            this.J_btn.BackColor = System.Drawing.Color.White;
-            this.J_btn.Location = new System.Drawing.Point(667, 190);
-            this.J_btn.Name = "J_btn";
-            this.J_btn.Size = new System.Drawing.Size(31, 31);
-            this.J_btn.TabIndex = 20;
-            this.J_btn.Text = "J";
-            this.J_btn.UseVisualStyleBackColor = false;
-            // 
-            // K_btn
-            // 
-            this.K_btn.BackColor = System.Drawing.Color.White;
-            this.K_btn.Location = new System.Drawing.Point(704, 190);
-            this.K_btn.Name = "K_btn";
-            this.K_btn.Size = new System.Drawing.Size(31, 31);
-            this.K_btn.TabIndex = 21;
-            this.K_btn.Text = "K";
-            this.K_btn.UseVisualStyleBackColor = false;
-            // 
-            // L_btn
-            // 
-            this.L_btn.BackColor = System.Drawing.Color.White;
-            this.L_btn.Location = new System.Drawing.Point(741, 190);
-            this.L_btn.Name = "L_btn";
-            this.L_btn.Size = new System.Drawing.Size(31, 31);
-            this.L_btn.TabIndex = 22;
-            this.L_btn.Text = "L";
-            this.L_btn.UseVisualStyleBackColor = false;
-            // 
-            // M_btn
-            // 
-            this.M_btn.BackColor = System.Drawing.Color.White;
-            this.M_btn.Location = new System.Drawing.Point(778, 190);
-            this.M_btn.Name = "M_btn";
-            this.M_btn.Size = new System.Drawing.Size(31, 31);
-            this.M_btn.TabIndex = 23;
-            this.M_btn.Text = "M";
-            this.M_btn.UseVisualStyleBackColor = false;
-            // 
-            // Z_btn
-            // 
-            this.Z_btn.BackColor = System.Drawing.Color.White;
-            this.Z_btn.Location = new System.Drawing.Point(778, 227);
-            this.Z_btn.Name = "Z_btn";
-            this.Z_btn.Size = new System.Drawing.Size(31, 31);
-            this.Z_btn.TabIndex = 36;
-            this.Z_btn.Text = "Z";
-            this.Z_btn.UseVisualStyleBackColor = false;
-            // 
-            // Y_btn
-            // 
-            this.Y_btn.BackColor = System.Drawing.Color.White;
-            this.Y_btn.Location = new System.Drawing.Point(741, 227);
-            this.Y_btn.Name = "Y_btn";
-            this.Y_btn.Size = new System.Drawing.Size(31, 31);
-            this.Y_btn.TabIndex = 35;
-            this.Y_btn.Text = "Y";
-            this.Y_btn.UseVisualStyleBackColor = false;
-            // 
-            // X_btn
-            // 
-            this.X_btn.BackColor = System.Drawing.Color.White;
-            this.X_btn.Location = new System.Drawing.Point(704, 227);
-            this.X_btn.Name = "X_btn";
-            this.X_btn.Size = new System.Drawing.Size(31, 31);
-            this.X_btn.TabIndex = 34;
-            this.X_btn.Text = "X";
-            this.X_btn.UseVisualStyleBackColor = false;
-            // 
-            // W_btn
-            // 
-            this.W_btn.BackColor = System.Drawing.Color.White;
-            this.W_btn.Location = new System.Drawing.Point(667, 227);
-            this.W_btn.Name = "W_btn";
-            this.W_btn.Size = new System.Drawing.Size(31, 31);
-            this.W_btn.TabIndex = 33;
-            this.W_btn.Text = "W";
-            this.W_btn.UseVisualStyleBackColor = false;
-            // 
-            // V_btn
-            // 
-            this.V_btn.BackColor = System.Drawing.Color.White;
-            this.V_btn.Location = new System.Drawing.Point(630, 227);
-            this.V_btn.Name = "V_btn";
-            this.V_btn.Size = new System.Drawing.Size(31, 31);
-            this.V_btn.TabIndex = 32;
-            this.V_btn.Text = "V";
-            this.V_btn.UseVisualStyleBackColor = false;
-            // 
-            // U_btn
-            // 
-            this.U_btn.BackColor = System.Drawing.Color.White;
-            this.U_btn.Location = new System.Drawing.Point(593, 227);
-            this.U_btn.Name = "U_btn";
-            this.U_btn.Size = new System.Drawing.Size(31, 31);
-            this.U_btn.TabIndex = 31;
-            this.U_btn.Text = "U";
-            this.U_btn.UseVisualStyleBackColor = false;
-            // 
-            // T_btn
-            // 
-            this.T_btn.BackColor = System.Drawing.Color.White;
-            this.T_btn.Location = new System.Drawing.Point(556, 227);
-            this.T_btn.Name = "T_btn";
-            this.T_btn.Size = new System.Drawing.Size(31, 31);
-            this.T_btn.TabIndex = 30;
-            this.T_btn.Text = "T";
-            this.T_btn.UseVisualStyleBackColor = false;
-            // 
-            // S_btn
-            // 
-            this.S_btn.BackColor = System.Drawing.Color.White;
-            this.S_btn.Location = new System.Drawing.Point(519, 227);
-            this.S_btn.Name = "S_btn";
-            this.S_btn.Size = new System.Drawing.Size(31, 31);
-            this.S_btn.TabIndex = 29;
-            this.S_btn.Text = "S";
-            this.S_btn.UseVisualStyleBackColor = false;
-            // 
-            // R_btn
-            // 
-            this.R_btn.BackColor = System.Drawing.Color.White;
-            this.R_btn.Location = new System.Drawing.Point(482, 227);
-            this.R_btn.Name = "R_btn";
-            this.R_btn.Size = new System.Drawing.Size(31, 31);
-            this.R_btn.TabIndex = 28;
-            this.R_btn.Text = "R";
-            this.R_btn.UseVisualStyleBackColor = false;
-            // 
-            // Q_btn
-            // 
-            this.Q_btn.BackColor = System.Drawing.Color.White;
-            this.Q_btn.Location = new System.Drawing.Point(445, 227);
-            this.Q_btn.Name = "Q_btn";
-            this.Q_btn.Size = new System.Drawing.Size(31, 31);
-            this.Q_btn.TabIndex = 27;
-            this.Q_btn.Text = "Q";
-            this.Q_btn.UseVisualStyleBackColor = false;
-            // 
-            // P_btn
-            // 
-            this.P_btn.BackColor = System.Drawing.Color.White;
-            this.P_btn.Location = new System.Drawing.Point(408, 227);
-            this.P_btn.Name = "P_btn";
-            this.P_btn.Size = new System.Drawing.Size(31, 31);
-            this.P_btn.TabIndex = 26;
-            this.P_btn.Text = "P";
-            this.P_btn.UseVisualStyleBackColor = false;
-            // 
-            // O_btn
-            // 
-            this.O_btn.BackColor = System.Drawing.Color.White;
-            this.O_btn.Location = new System.Drawing.Point(371, 227);
-            this.O_btn.Name = "O_btn";
-            this.O_btn.Size = new System.Drawing.Size(31, 31);
-            this.O_btn.TabIndex = 25;
-            this.O_btn.Text = "O";
-            this.O_btn.UseVisualStyleBackColor = false;
-            // 
-            // N_btn
-            // 
-            this.N_btn.BackColor = System.Drawing.Color.White;
-            this.N_btn.Location = new System.Drawing.Point(334, 227);
-            this.N_btn.Name = "N_btn";
-            this.N_btn.Size = new System.Drawing.Size(31, 31);
-            this.N_btn.TabIndex = 24;
-            this.N_btn.Text = "N";
-            this.N_btn.UseVisualStyleBackColor = false;
+            // peDireito
+            // 
+            this.peDireito.Image = global::apListaLigada.Properties.Resources.Forca_17;
+            this.peDireito.Location = new System.Drawing.Point(180, 375);
+            this.peDireito.Name = "peDireito";
+            this.peDireito.Size = new System.Drawing.Size(58, 91);
+            this.peDireito.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.peDireito.TabIndex = 68;
+            this.peDireito.TabStop = false;
+            this.peDireito.Click += new System.EventHandler(this.peDireito_Click);
+            // 
+            // peEsquerdo
+            // 
+            this.peEsquerdo.Image = global::apListaLigada.Properties.Resources.Forca_16;
+            this.peEsquerdo.Location = new System.Drawing.Point(112, 374);
+            this.peEsquerdo.Name = "peEsquerdo";
+            this.peEsquerdo.Size = new System.Drawing.Size(68, 91);
+            this.peEsquerdo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.peEsquerdo.TabIndex = 67;
+            this.peEsquerdo.TabStop = false;
+            // 
+            // pelvis
+            // 
+            this.pelvis.Image = global::apListaLigada.Properties.Resources.Forca_14;
+            this.pelvis.Location = new System.Drawing.Point(146, 325);
+            this.pelvis.Name = "pelvis";
+            this.pelvis.Size = new System.Drawing.Size(63, 50);
+            this.pelvis.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.pelvis.TabIndex = 66;
+            this.pelvis.TabStop = false;
+            // 
+            // maoEsquerda
+            // 
+            this.maoEsquerda.Image = global::apListaLigada.Properties.Resources.Forca_2_07;
+            this.maoEsquerda.Location = new System.Drawing.Point(95, 227);
+            this.maoEsquerda.Name = "maoEsquerda";
+            this.maoEsquerda.Size = new System.Drawing.Size(57, 40);
+            this.maoEsquerda.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.maoEsquerda.TabIndex = 65;
+            this.maoEsquerda.TabStop = false;
+            // 
+            // maoDireita
+            // 
+            this.maoDireita.Image = global::apListaLigada.Properties.Resources.Forca_10;
+            this.maoDireita.Location = new System.Drawing.Point(209, 243);
+            this.maoDireita.Name = "maoDireita";
+            this.maoDireita.Size = new System.Drawing.Size(68, 58);
+            this.maoDireita.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.maoDireita.TabIndex = 64;
+            this.maoDireita.TabStop = false;
+            this.maoDireita.Click += new System.EventHandler(this.maoDireita_Click);
+            // 
+            // corpo
+            // 
+            this.corpo.Image = global::apListaLigada.Properties.Resources.Forca_09;
+            this.corpo.Location = new System.Drawing.Point(146, 243);
+            this.corpo.Name = "corpo";
+            this.corpo.Size = new System.Drawing.Size(63, 82);
+            this.corpo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.corpo.TabIndex = 63;
+            this.corpo.TabStop = false;
+            this.corpo.Click += new System.EventHandler(this.corpo_Click);
+            // 
+            // queixo
+            // 
+            this.queixo.Image = global::apListaLigada.Properties.Resources.Forca_08;
+            this.queixo.Location = new System.Drawing.Point(146, 227);
+            this.queixo.Name = "queixo";
+            this.queixo.Size = new System.Drawing.Size(92, 16);
+            this.queixo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.queixo.TabIndex = 62;
+            this.queixo.TabStop = false;
+            // 
+            // cabecaNaoMorta
+            // 
+            this.cabecaNaoMorta.Image = global::apListaLigada.Properties.Resources.Forca_05;
+            this.cabecaNaoMorta.Location = new System.Drawing.Point(137, 147);
+            this.cabecaNaoMorta.Name = "cabecaNaoMorta";
+            this.cabecaNaoMorta.Size = new System.Drawing.Size(101, 94);
+            this.cabecaNaoMorta.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.cabecaNaoMorta.TabIndex = 61;
+            this.cabecaNaoMorta.TabStop = false;
+            this.cabecaNaoMorta.Click += new System.EventHandler(this.cabecaNaoMorta_Click);
+            // 
+            // iniciar_btn
+            // 
+            this.iniciar_btn.Location = new System.Drawing.Point(688, 369);
+            this.iniciar_btn.Name = "iniciar_btn";
+            this.iniciar_btn.Size = new System.Drawing.Size(75, 23);
+            this.iniciar_btn.TabIndex = 60;
+            this.iniciar_btn.Text = "Iniciar";
+            this.iniciar_btn.UseVisualStyleBackColor = true;
+            this.iniciar_btn.Click += new System.EventHandler(this.iniciar_btn_Click);
+            // 
+            // tempo_lbl
+            // 
+            this.tempo_lbl.AutoSize = true;
+            this.tempo_lbl.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tempo_lbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.tempo_lbl.Location = new System.Drawing.Point(627, 404);
+            this.tempo_lbl.Name = "tempo_lbl";
+            this.tempo_lbl.Size = new System.Drawing.Size(43, 18);
+            this.tempo_lbl.TabIndex = 59;
+            this.tempo_lbl.Text = "___s";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.label5.Location = new System.Drawing.Point(516, 404);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(119, 18);
+            this.label5.TabIndex = 58;
+            this.label5.Text = "Tempo restante:";
+            // 
+            // dica_chk
+            // 
+            this.dica_chk.AutoSize = true;
+            this.dica_chk.Location = new System.Drawing.Point(516, 374);
+            this.dica_chk.Name = "dica_chk";
+            this.dica_chk.Size = new System.Drawing.Size(90, 21);
+            this.dica_chk.TabIndex = 57;
+            this.dica_chk.Text = "Com dica";
+            this.dica_chk.UseVisualStyleBackColor = true;
+            this.dica_chk.CheckedChanged += new System.EventHandler(this.dica_chk_CheckedChanged);
+            // 
+            // erros_lbl
+            // 
+            this.erros_lbl.AutoSize = true;
+            this.erros_lbl.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.erros_lbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.erros_lbl.Location = new System.Drawing.Point(379, 404);
+            this.erros_lbl.Name = "erros_lbl";
+            this.erros_lbl.Size = new System.Drawing.Size(35, 18);
+            this.erros_lbl.TabIndex = 56;
+            this.erros_lbl.Text = "___";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.label4.Location = new System.Drawing.Point(334, 404);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(50, 18);
+            this.label4.TabIndex = 55;
+            this.label4.Text = "Erros:";
+            // 
+            // pontos_lbl
+            // 
+            this.pontos_lbl.AutoSize = true;
+            this.pontos_lbl.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pontos_lbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.pontos_lbl.Location = new System.Drawing.Point(393, 374);
+            this.pontos_lbl.Name = "pontos_lbl";
+            this.pontos_lbl.Size = new System.Drawing.Size(35, 18);
+            this.pontos_lbl.TabIndex = 54;
+            this.pontos_lbl.Text = "___";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.label3.Location = new System.Drawing.Point(334, 374);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(61, 18);
+            this.label3.TabIndex = 53;
+            this.label3.Text = "Pontos:";
+            // 
+            // dica_lbl
+            // 
+            this.dica_lbl.AutoSize = true;
+            this.dica_lbl.ForeColor = System.Drawing.Color.DarkOrchid;
+            this.dica_lbl.Location = new System.Drawing.Point(379, 345);
+            this.dica_lbl.Name = "dica_lbl";
+            this.dica_lbl.Size = new System.Drawing.Size(408, 17);
+            this.dica_lbl.TabIndex = 52;
+            this.dica_lbl.Text = "__________________________________________________";
+            this.dica_lbl.Click += new System.EventHandler(this.dica_lbl_Click);
+            // 
+            // dica
+            // 
+            this.dica.AutoSize = true;
+            this.dica.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dica.ForeColor = System.Drawing.Color.DarkOrchid;
+            this.dica.Location = new System.Drawing.Point(334, 344);
+            this.dica.Name = "dica";
+            this.dica.Size = new System.Drawing.Size(45, 18);
+            this.dica.TabIndex = 51;
+            this.dica.Text = "Dica:";
+            this.dica.Click += new System.EventHandler(this.dica_Click);
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.BackgroundColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(334, 302);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(479, 35);
+            this.dataGridView1.TabIndex = 50;
             // 
             // espaço_btn
             // 
@@ -953,219 +829,308 @@
             this.Ç_btn.UseVisualStyleBackColor = false;
             this.Ç_btn.Click += new System.EventHandler(this.button13_Click);
             // 
-            // dataGridView1
+            // Z_btn
             // 
-            this.dataGridView1.BackgroundColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(334, 302);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(479, 35);
-            this.dataGridView1.TabIndex = 50;
+            this.Z_btn.BackColor = System.Drawing.Color.White;
+            this.Z_btn.Location = new System.Drawing.Point(778, 227);
+            this.Z_btn.Name = "Z_btn";
+            this.Z_btn.Size = new System.Drawing.Size(31, 31);
+            this.Z_btn.TabIndex = 36;
+            this.Z_btn.Text = "Z";
+            this.Z_btn.UseVisualStyleBackColor = false;
             // 
-            // dica
+            // Y_btn
             // 
-            this.dica.AutoSize = true;
-            this.dica.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dica.ForeColor = System.Drawing.Color.DarkOrchid;
-            this.dica.Location = new System.Drawing.Point(334, 344);
-            this.dica.Name = "dica";
-            this.dica.Size = new System.Drawing.Size(45, 18);
-            this.dica.TabIndex = 51;
-            this.dica.Text = "Dica:";
+            this.Y_btn.BackColor = System.Drawing.Color.White;
+            this.Y_btn.Location = new System.Drawing.Point(741, 227);
+            this.Y_btn.Name = "Y_btn";
+            this.Y_btn.Size = new System.Drawing.Size(31, 31);
+            this.Y_btn.TabIndex = 35;
+            this.Y_btn.Text = "Y";
+            this.Y_btn.UseVisualStyleBackColor = false;
             // 
-            // dica_lbl
+            // X_btn
             // 
-            this.dica_lbl.AutoSize = true;
-            this.dica_lbl.ForeColor = System.Drawing.Color.DarkOrchid;
-            this.dica_lbl.Location = new System.Drawing.Point(379, 345);
-            this.dica_lbl.Name = "dica_lbl";
-            this.dica_lbl.Size = new System.Drawing.Size(408, 17);
-            this.dica_lbl.TabIndex = 52;
-            this.dica_lbl.Text = "__________________________________________________";
+            this.X_btn.BackColor = System.Drawing.Color.White;
+            this.X_btn.Location = new System.Drawing.Point(704, 227);
+            this.X_btn.Name = "X_btn";
+            this.X_btn.Size = new System.Drawing.Size(31, 31);
+            this.X_btn.TabIndex = 34;
+            this.X_btn.Text = "X";
+            this.X_btn.UseVisualStyleBackColor = false;
             // 
-            // label3
+            // W_btn
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
-            this.label3.Location = new System.Drawing.Point(334, 374);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(61, 18);
-            this.label3.TabIndex = 53;
-            this.label3.Text = "Pontos:";
+            this.W_btn.BackColor = System.Drawing.Color.White;
+            this.W_btn.Location = new System.Drawing.Point(667, 227);
+            this.W_btn.Name = "W_btn";
+            this.W_btn.Size = new System.Drawing.Size(31, 31);
+            this.W_btn.TabIndex = 33;
+            this.W_btn.Text = "W";
+            this.W_btn.UseVisualStyleBackColor = false;
             // 
-            // pontos_lbl
+            // V_btn
             // 
-            this.pontos_lbl.AutoSize = true;
-            this.pontos_lbl.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pontos_lbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
-            this.pontos_lbl.Location = new System.Drawing.Point(393, 374);
-            this.pontos_lbl.Name = "pontos_lbl";
-            this.pontos_lbl.Size = new System.Drawing.Size(35, 18);
-            this.pontos_lbl.TabIndex = 54;
-            this.pontos_lbl.Text = "___";
+            this.V_btn.BackColor = System.Drawing.Color.White;
+            this.V_btn.Location = new System.Drawing.Point(630, 227);
+            this.V_btn.Name = "V_btn";
+            this.V_btn.Size = new System.Drawing.Size(31, 31);
+            this.V_btn.TabIndex = 32;
+            this.V_btn.Text = "V";
+            this.V_btn.UseVisualStyleBackColor = false;
             // 
-            // label4
+            // U_btn
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label4.Location = new System.Drawing.Point(334, 404);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(50, 18);
-            this.label4.TabIndex = 55;
-            this.label4.Text = "Erros:";
+            this.U_btn.BackColor = System.Drawing.Color.White;
+            this.U_btn.Location = new System.Drawing.Point(593, 227);
+            this.U_btn.Name = "U_btn";
+            this.U_btn.Size = new System.Drawing.Size(31, 31);
+            this.U_btn.TabIndex = 31;
+            this.U_btn.Text = "U";
+            this.U_btn.UseVisualStyleBackColor = false;
             // 
-            // erros_lbl
+            // T_btn
             // 
-            this.erros_lbl.AutoSize = true;
-            this.erros_lbl.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.erros_lbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.erros_lbl.Location = new System.Drawing.Point(379, 404);
-            this.erros_lbl.Name = "erros_lbl";
-            this.erros_lbl.Size = new System.Drawing.Size(35, 18);
-            this.erros_lbl.TabIndex = 56;
-            this.erros_lbl.Text = "___";
+            this.T_btn.BackColor = System.Drawing.Color.White;
+            this.T_btn.Location = new System.Drawing.Point(556, 227);
+            this.T_btn.Name = "T_btn";
+            this.T_btn.Size = new System.Drawing.Size(31, 31);
+            this.T_btn.TabIndex = 30;
+            this.T_btn.Text = "T";
+            this.T_btn.UseVisualStyleBackColor = false;
             // 
-            // dica_chk
+            // S_btn
             // 
-            this.dica_chk.AutoSize = true;
-            this.dica_chk.Location = new System.Drawing.Point(516, 374);
-            this.dica_chk.Name = "dica_chk";
-            this.dica_chk.Size = new System.Drawing.Size(90, 21);
-            this.dica_chk.TabIndex = 57;
-            this.dica_chk.Text = "Com dica";
-            this.dica_chk.UseVisualStyleBackColor = true;
+            this.S_btn.BackColor = System.Drawing.Color.White;
+            this.S_btn.Location = new System.Drawing.Point(519, 227);
+            this.S_btn.Name = "S_btn";
+            this.S_btn.Size = new System.Drawing.Size(31, 31);
+            this.S_btn.TabIndex = 29;
+            this.S_btn.Text = "S";
+            this.S_btn.UseVisualStyleBackColor = false;
             // 
-            // label5
+            // R_btn
             // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.label5.Location = new System.Drawing.Point(516, 404);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(119, 18);
-            this.label5.TabIndex = 58;
-            this.label5.Text = "Tempo restante:";
+            this.R_btn.BackColor = System.Drawing.Color.White;
+            this.R_btn.Location = new System.Drawing.Point(482, 227);
+            this.R_btn.Name = "R_btn";
+            this.R_btn.Size = new System.Drawing.Size(31, 31);
+            this.R_btn.TabIndex = 28;
+            this.R_btn.Text = "R";
+            this.R_btn.UseVisualStyleBackColor = false;
             // 
-            // tempo_lbl
+            // Q_btn
             // 
-            this.tempo_lbl.AutoSize = true;
-            this.tempo_lbl.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tempo_lbl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.tempo_lbl.Location = new System.Drawing.Point(627, 404);
-            this.tempo_lbl.Name = "tempo_lbl";
-            this.tempo_lbl.Size = new System.Drawing.Size(43, 18);
-            this.tempo_lbl.TabIndex = 59;
-            this.tempo_lbl.Text = "___s";
+            this.Q_btn.BackColor = System.Drawing.Color.White;
+            this.Q_btn.Location = new System.Drawing.Point(445, 227);
+            this.Q_btn.Name = "Q_btn";
+            this.Q_btn.Size = new System.Drawing.Size(31, 31);
+            this.Q_btn.TabIndex = 27;
+            this.Q_btn.Text = "Q";
+            this.Q_btn.UseVisualStyleBackColor = false;
             // 
-            // iniciar_btn
+            // P_btn
             // 
-            this.iniciar_btn.Location = new System.Drawing.Point(688, 369);
-            this.iniciar_btn.Name = "iniciar_btn";
-            this.iniciar_btn.Size = new System.Drawing.Size(75, 23);
-            this.iniciar_btn.TabIndex = 60;
-            this.iniciar_btn.Text = "Iniciar";
-            this.iniciar_btn.UseVisualStyleBackColor = true;
+            this.P_btn.BackColor = System.Drawing.Color.White;
+            this.P_btn.Location = new System.Drawing.Point(408, 227);
+            this.P_btn.Name = "P_btn";
+            this.P_btn.Size = new System.Drawing.Size(31, 31);
+            this.P_btn.TabIndex = 26;
+            this.P_btn.Text = "P";
+            this.P_btn.UseVisualStyleBackColor = false;
             // 
-            // imageList1
+            // O_btn
             // 
-            this.imageList1.ColorDepth = System.Windows.Forms.ColorDepth.Depth8Bit;
-            this.imageList1.ImageSize = new System.Drawing.Size(16, 16);
-            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.O_btn.BackColor = System.Drawing.Color.White;
+            this.O_btn.Location = new System.Drawing.Point(371, 227);
+            this.O_btn.Name = "O_btn";
+            this.O_btn.Size = new System.Drawing.Size(31, 31);
+            this.O_btn.TabIndex = 25;
+            this.O_btn.Text = "O";
+            this.O_btn.UseVisualStyleBackColor = false;
             // 
-            // pictureBox1
+            // N_btn
             // 
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(100, 50);
-            this.pictureBox1.TabIndex = 24;
-            this.pictureBox1.TabStop = false;
+            this.N_btn.BackColor = System.Drawing.Color.White;
+            this.N_btn.Location = new System.Drawing.Point(334, 227);
+            this.N_btn.Name = "N_btn";
+            this.N_btn.Size = new System.Drawing.Size(31, 31);
+            this.N_btn.TabIndex = 24;
+            this.N_btn.Text = "N";
+            this.N_btn.UseVisualStyleBackColor = false;
             // 
-            // peDireito
+            // M_btn
             // 
-            this.peDireito.Image = global::apListaLigada.Properties.Resources.Forca_17;
-            this.peDireito.Location = new System.Drawing.Point(180, 375);
-            this.peDireito.Name = "peDireito";
-            this.peDireito.Size = new System.Drawing.Size(58, 91);
-            this.peDireito.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.peDireito.TabIndex = 68;
-            this.peDireito.TabStop = false;
-            this.peDireito.Click += new System.EventHandler(this.peDireito_Click);
+            this.M_btn.BackColor = System.Drawing.Color.White;
+            this.M_btn.Location = new System.Drawing.Point(778, 190);
+            this.M_btn.Name = "M_btn";
+            this.M_btn.Size = new System.Drawing.Size(31, 31);
+            this.M_btn.TabIndex = 23;
+            this.M_btn.Text = "M";
+            this.M_btn.UseVisualStyleBackColor = false;
             // 
-            // peEsquerdo
+            // L_btn
             // 
-            this.peEsquerdo.Image = global::apListaLigada.Properties.Resources.Forca_16;
-            this.peEsquerdo.Location = new System.Drawing.Point(112, 374);
-            this.peEsquerdo.Name = "peEsquerdo";
-            this.peEsquerdo.Size = new System.Drawing.Size(68, 91);
-            this.peEsquerdo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.peEsquerdo.TabIndex = 67;
-            this.peEsquerdo.TabStop = false;
+            this.L_btn.BackColor = System.Drawing.Color.White;
+            this.L_btn.Location = new System.Drawing.Point(741, 190);
+            this.L_btn.Name = "L_btn";
+            this.L_btn.Size = new System.Drawing.Size(31, 31);
+            this.L_btn.TabIndex = 22;
+            this.L_btn.Text = "L";
+            this.L_btn.UseVisualStyleBackColor = false;
             // 
-            // pelvis
+            // K_btn
             // 
-            this.pelvis.Image = global::apListaLigada.Properties.Resources.Forca_14;
-            this.pelvis.Location = new System.Drawing.Point(146, 325);
-            this.pelvis.Name = "pelvis";
-            this.pelvis.Size = new System.Drawing.Size(63, 50);
-            this.pelvis.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pelvis.TabIndex = 66;
-            this.pelvis.TabStop = false;
+            this.K_btn.BackColor = System.Drawing.Color.White;
+            this.K_btn.Location = new System.Drawing.Point(704, 190);
+            this.K_btn.Name = "K_btn";
+            this.K_btn.Size = new System.Drawing.Size(31, 31);
+            this.K_btn.TabIndex = 21;
+            this.K_btn.Text = "K";
+            this.K_btn.UseVisualStyleBackColor = false;
             // 
-            // maoEsquerda
+            // J_btn
             // 
-            this.maoEsquerda.Image = global::apListaLigada.Properties.Resources.Forca_2_07;
-            this.maoEsquerda.Location = new System.Drawing.Point(95, 227);
-            this.maoEsquerda.Name = "maoEsquerda";
-            this.maoEsquerda.Size = new System.Drawing.Size(57, 40);
-            this.maoEsquerda.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.maoEsquerda.TabIndex = 65;
-            this.maoEsquerda.TabStop = false;
+            this.J_btn.BackColor = System.Drawing.Color.White;
+            this.J_btn.Location = new System.Drawing.Point(667, 190);
+            this.J_btn.Name = "J_btn";
+            this.J_btn.Size = new System.Drawing.Size(31, 31);
+            this.J_btn.TabIndex = 20;
+            this.J_btn.Text = "J";
+            this.J_btn.UseVisualStyleBackColor = false;
             // 
-            // maoDireita
+            // I_btn
             // 
-            this.maoDireita.Image = global::apListaLigada.Properties.Resources.Forca_10;
-            this.maoDireita.Location = new System.Drawing.Point(209, 243);
-            this.maoDireita.Name = "maoDireita";
-            this.maoDireita.Size = new System.Drawing.Size(68, 58);
-            this.maoDireita.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.maoDireita.TabIndex = 64;
-            this.maoDireita.TabStop = false;
-            this.maoDireita.Click += new System.EventHandler(this.maoDireita_Click);
+            this.I_btn.BackColor = System.Drawing.Color.White;
+            this.I_btn.Location = new System.Drawing.Point(630, 190);
+            this.I_btn.Name = "I_btn";
+            this.I_btn.Size = new System.Drawing.Size(31, 31);
+            this.I_btn.TabIndex = 19;
+            this.I_btn.Text = "I";
+            this.I_btn.UseVisualStyleBackColor = false;
             // 
-            // corpo
+            // H_btn
             // 
-            this.corpo.Image = global::apListaLigada.Properties.Resources.Forca_09;
-            this.corpo.Location = new System.Drawing.Point(146, 243);
-            this.corpo.Name = "corpo";
-            this.corpo.Size = new System.Drawing.Size(63, 82);
-            this.corpo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.corpo.TabIndex = 63;
-            this.corpo.TabStop = false;
-            this.corpo.Click += new System.EventHandler(this.corpo_Click);
+            this.H_btn.BackColor = System.Drawing.Color.White;
+            this.H_btn.Location = new System.Drawing.Point(593, 190);
+            this.H_btn.Name = "H_btn";
+            this.H_btn.Size = new System.Drawing.Size(31, 31);
+            this.H_btn.TabIndex = 18;
+            this.H_btn.Text = "H";
+            this.H_btn.UseVisualStyleBackColor = false;
             // 
-            // queixo
+            // G_btn
             // 
-            this.queixo.Image = global::apListaLigada.Properties.Resources.Forca_08;
-            this.queixo.Location = new System.Drawing.Point(146, 227);
-            this.queixo.Name = "queixo";
-            this.queixo.Size = new System.Drawing.Size(92, 16);
-            this.queixo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.queixo.TabIndex = 62;
-            this.queixo.TabStop = false;
+            this.G_btn.BackColor = System.Drawing.Color.White;
+            this.G_btn.Location = new System.Drawing.Point(556, 190);
+            this.G_btn.Name = "G_btn";
+            this.G_btn.Size = new System.Drawing.Size(31, 31);
+            this.G_btn.TabIndex = 17;
+            this.G_btn.Text = "G";
+            this.G_btn.UseVisualStyleBackColor = false;
             // 
-            // cabecaNaoMorta
+            // F_btn
             // 
-            this.cabecaNaoMorta.Image = global::apListaLigada.Properties.Resources.Forca_05;
-            this.cabecaNaoMorta.Location = new System.Drawing.Point(137, 147);
-            this.cabecaNaoMorta.Name = "cabecaNaoMorta";
-            this.cabecaNaoMorta.Size = new System.Drawing.Size(101, 94);
-            this.cabecaNaoMorta.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.cabecaNaoMorta.TabIndex = 61;
-            this.cabecaNaoMorta.TabStop = false;
-            this.cabecaNaoMorta.Click += new System.EventHandler(this.cabecaNaoMorta_Click);
+            this.F_btn.BackColor = System.Drawing.Color.White;
+            this.F_btn.Location = new System.Drawing.Point(519, 190);
+            this.F_btn.Name = "F_btn";
+            this.F_btn.Size = new System.Drawing.Size(31, 31);
+            this.F_btn.TabIndex = 16;
+            this.F_btn.Text = "F";
+            this.F_btn.UseVisualStyleBackColor = false;
+            // 
+            // E_btn
+            // 
+            this.E_btn.BackColor = System.Drawing.Color.White;
+            this.E_btn.Location = new System.Drawing.Point(482, 190);
+            this.E_btn.Name = "E_btn";
+            this.E_btn.Size = new System.Drawing.Size(31, 31);
+            this.E_btn.TabIndex = 15;
+            this.E_btn.Text = "E";
+            this.E_btn.UseVisualStyleBackColor = false;
+            // 
+            // D_btn
+            // 
+            this.D_btn.BackColor = System.Drawing.Color.White;
+            this.D_btn.Location = new System.Drawing.Point(445, 190);
+            this.D_btn.Name = "D_btn";
+            this.D_btn.Size = new System.Drawing.Size(31, 31);
+            this.D_btn.TabIndex = 14;
+            this.D_btn.Text = "D";
+            this.D_btn.UseVisualStyleBackColor = false;
+            // 
+            // C_btn
+            // 
+            this.C_btn.BackColor = System.Drawing.Color.White;
+            this.C_btn.Location = new System.Drawing.Point(408, 190);
+            this.C_btn.Name = "C_btn";
+            this.C_btn.Size = new System.Drawing.Size(31, 31);
+            this.C_btn.TabIndex = 13;
+            this.C_btn.Text = "C";
+            this.C_btn.UseVisualStyleBackColor = false;
+            // 
+            // B_btn
+            // 
+            this.B_btn.BackColor = System.Drawing.Color.White;
+            this.B_btn.Location = new System.Drawing.Point(371, 190);
+            this.B_btn.Name = "B_btn";
+            this.B_btn.Size = new System.Drawing.Size(31, 31);
+            this.B_btn.TabIndex = 12;
+            this.B_btn.Text = "B";
+            this.B_btn.UseVisualStyleBackColor = false;
+            this.B_btn.Click += new System.EventHandler(this.button1_Click_1);
+            // 
+            // A_btn
+            // 
+            this.A_btn.BackColor = System.Drawing.Color.White;
+            this.A_btn.Location = new System.Drawing.Point(334, 190);
+            this.A_btn.Name = "A_btn";
+            this.A_btn.Size = new System.Drawing.Size(31, 31);
+            this.A_btn.TabIndex = 11;
+            this.A_btn.Text = "A";
+            this.A_btn.UseVisualStyleBackColor = false;
+            this.A_btn.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(495, 143);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(240, 24);
+            this.textBox1.TabIndex = 10;
+            // 
+            // nome_lbl
+            // 
+            this.nome_lbl.AutoSize = true;
+            this.nome_lbl.Location = new System.Drawing.Point(412, 147);
+            this.nome_lbl.Name = "nome_lbl";
+            this.nome_lbl.Size = new System.Drawing.Size(79, 17);
+            this.nome_lbl.TabIndex = 9;
+            this.nome_lbl.Text = "Seu nome:";
+            this.nome_lbl.Click += new System.EventHandler(this.nome_lbl_Click);
+            // 
+            // adivinhe_lbl
+            // 
+            this.adivinhe_lbl.AutoSize = true;
+            this.adivinhe_lbl.Font = new System.Drawing.Font("Arial", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.adivinhe_lbl.ForeColor = System.Drawing.Color.Blue;
+            this.adivinhe_lbl.Location = new System.Drawing.Point(482, 82);
+            this.adivinhe_lbl.Name = "adivinhe_lbl";
+            this.adivinhe_lbl.Size = new System.Drawing.Size(244, 32);
+            this.adivinhe_lbl.TabIndex = 8;
+            this.adivinhe_lbl.Text = "Adivinhe a palavra!";
+            this.adivinhe_lbl.Click += new System.EventHandler(this.label3_Click);
+            // 
+            // forca_lbl
+            // 
+            this.forca_lbl.AutoSize = true;
+            this.forca_lbl.Font = new System.Drawing.Font("Curlz MT", 50.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.forca_lbl.ForeColor = System.Drawing.SystemColors.MenuHighlight;
+            this.forca_lbl.Location = new System.Drawing.Point(501, 3);
+            this.forca_lbl.Name = "forca_lbl";
+            this.forca_lbl.Size = new System.Drawing.Size(198, 89);
+            this.forca_lbl.TabIndex = 7;
+            this.forca_lbl.Text = "Forca!";
+            this.forca_lbl.Click += new System.EventHandler(this.forca_Click);
             // 
             // forca_9
             // 
@@ -1237,11 +1202,40 @@
             this.forca_1.TabIndex = 0;
             this.forca_1.TabStop = false;
             // 
+            // statusStrip1
+            // 
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripStatusLabel1,
+            this.slRegistro});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 560);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(844, 22);
+            this.statusStrip1.TabIndex = 23;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabel1
+            // 
+            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
+            this.toolStripStatusLabel1.Size = new System.Drawing.Size(69, 17);
+            this.toolStripStatusLabel1.Text = "Mensagem:";
+            // 
+            // slRegistro
+            // 
+            this.slRegistro.Name = "slRegistro";
+            this.slRegistro.Size = new System.Drawing.Size(70, 17);
+            this.slRegistro.Text = "Registro:0/0";
+            // 
+            // imageList1
+            // 
+            this.imageList1.ColorDepth = System.Windows.Forms.ColorDepth.Depth8Bit;
+            this.imageList1.ImageSize = new System.Drawing.Size(16, 16);
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            // 
             // FrmForca
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(844, 582);
-            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.toolStrip1);
@@ -1260,10 +1254,6 @@
             this.groupBox1.PerformLayout();
             this.tpForca.ResumeLayout(false);
             this.tpForca.PerformLayout();
-            this.statusStrip1.ResumeLayout(false);
-            this.statusStrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.peDireito)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.peEsquerdo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pelvis)).EndInit();
@@ -1272,6 +1262,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.corpo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.queixo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cabecaNaoMorta)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_5)).EndInit();
@@ -1279,6 +1270,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.forca_3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_1)).EndInit();
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1382,7 +1375,6 @@
         private System.Windows.Forms.PictureBox queixo;
         private System.Windows.Forms.PictureBox corpo;
         private System.Windows.Forms.PictureBox maoDireita;
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox maoEsquerda;
         private System.Windows.Forms.PictureBox pelvis;
         private System.Windows.Forms.PictureBox peEsquerdo;

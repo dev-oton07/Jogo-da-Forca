@@ -262,5 +262,43 @@ namespace apListaLigada
         {
 
         }
+
+        private void iniciar_btn_Click(object sender, EventArgs e)
+        {
+            tpCadastro.Enabled = false;
+            tpForca.Enabled = false;
+
+            Random random = new Random();
+            int indicePalavraRandom = random.Next(lista1.QuantosNos);
+            lista1.PosicionarEm(indicePalavraRandom);
+
+            if(dica_chk.Checked == true)
+            {
+                dica_lbl.Text = lista1.Atual.Info.TxtDica;
+            }
+            dataGridView1.DataSource = null;
+
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dica_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dica_chk_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dica_lbl_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

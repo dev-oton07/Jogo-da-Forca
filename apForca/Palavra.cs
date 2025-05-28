@@ -10,6 +10,7 @@ public class Palavra : IComparable<Palavra>, IRegistro
   const int tamanhoPalavra = 29;
   const int inicioPalavra = 0;
   const int inicioDica = inicioPalavra + tamanhoPalavra;
+    
   
 
   // atributos da classe Palavra:
@@ -68,5 +69,7 @@ public class Palavra : IComparable<Palavra>, IRegistro
   {
     return $"{txtPalavra}{dica}";
   }
+
+  
 
 }
