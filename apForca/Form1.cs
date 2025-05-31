@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace apListaLigada
@@ -271,15 +272,85 @@ namespace apListaLigada
             Random random = new Random();
             int indicePalavraRandom = random.Next(lista1.QuantosNos);
             lista1.PosicionarEm(indicePalavraRandom);
+            string palavraSelecionada = lista1.Atual.Info.TxtPalavra;
 
-            if(dica_chk.Checked == true)
+            if (dica_chk.Checked)
             {
                 dica_lbl.Text = lista1.Atual.Info.TxtDica;
             }
-            dataGridView1.DataSource = null;
+            dataGridView1.Rows.Clear();
+            dataGridView1.Columns.Clear();
+            dataGridView1.ReadOnly = true; // Impedir edição direta
+            dataGridView1.ColumnCount = palavraSelecionada.Length;
+            for (int i = 0; i < palavraSelecionada.Length; i++)
+            {
+                dataGridView1.Columns[i].Name = "col" + i;
+               
+            }
 
 
         }
+        private void Pontuou(int x)
+        {
+            int pontos = 0;
+            pontos =+ x;
+        }
+        
+        private void Letra_Click(object sender, EventArgs e)
+        {
+            string palavraSelecionada = lista1.Atual.Info.TxtPalavra;
+            int erros = 0;
+            Button botaoClicado = sender as Button;
+            bool[] letrasAcertadas = new bool[palavraSelecionada.Length];
+            botaoClicado.Enabled = false; // Desabilitar botão após clique
+            char letra = botaoClicado.Text.ToUpper()[0]; // Pegar a letra (já está em maiúscula nos botões)
+            bool acertouLetra = false;
+            for (int i = 0; i < palavraSelecionada.Length; i++)
+            {
+                
+                // Compara a letra clicada com a letra na palavra (já sem acentos e maiúscula)
+                if (palavraSelecionada[i] == letra)
+                {
+                    if (!letrasAcertadas[i]) // Só processa se ainda não foi acertada
+                    {
+                        if (dataGridView1 != null) dataGridView1.Rows[0].Cells[i].Value = letra.ToString();
+                        letrasAcertadas[i] = true;
+                        acertouLetra = true;
+
+                    }
+                }
+            }
+
+            if (acertouLetra)
+            {
+                Pontuou(1); // Ganha 1 ponto por letra correta (primeira vez)
+                // Verificar condição de vitória
+                if (letrasAcertadas.All(acerto => acerto == true)) // Verifica se todas as posições são true
+                {
+                    //FimDeJogo
+                }
+            }
+            else
+            {
+                Pontuou(-1); // Perde 1 ponto por erro
+                // Mostrar parte da forca correspondente ao erro
+                if (erros > 0 && erros <= 8)
+                {
+                    //if (partesForca != null && erros - 1 < partesForca.Length && partesForca[erros - 1] != null)
+                    //{
+                      //  partesForca[erros - 1].Visible = true;
+                    //}
+                }
+
+                // Verificar condição de derrota por erros
+                if (erros >= 8)
+                {
+                     // Perdeu
+                }
+            }
+
+        }
+
 
         private void label1_Click(object sender, EventArgs e)
         {
