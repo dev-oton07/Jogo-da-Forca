@@ -226,7 +226,7 @@ namespace apListaLigada
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            
         }
 
         private void button1_Click_1(object sender, EventArgs e)
@@ -267,26 +267,32 @@ namespace apListaLigada
         private void iniciar_btn_Click(object sender, EventArgs e)
         {
             tpCadastro.Enabled = false;
-            tpForca.Enabled = false;
+            tpListagem.Enabled = false;
 
             Random random = new Random();
             int indicePalavraRandom = random.Next(lista1.QuantosNos);
             lista1.PosicionarEm(indicePalavraRandom);
-            string palavraSelecionada = lista1.Atual.Info.TxtPalavra;
+            string palavraSelecionada = lista1.Atual.Info.TxtPalavra.Trim().ToUpper();
 
-            if (dica_chk.Checked)
-            {
-                dica_lbl.Text = lista1.Atual.Info.TxtDica;
-            }
+            
             dataGridView1.Rows.Clear();
             dataGridView1.Columns.Clear();
             dataGridView1.ReadOnly = true; // Impedir edição direta
             dataGridView1.ColumnCount = palavraSelecionada.Length;
+            dataGridView1.RowHeadersVisible = false; // Esconder cabeçalho da linha
+            dataGridView1.ColumnHeadersVisible = false; // Esconder cabeçalho da coluna
+
             for (int i = 0; i < palavraSelecionada.Length; i++)
             {
                 dataGridView1.Columns[i].Name = "col" + i;
                
             }
+            btn_Iniciar.Enabled = true;
+                forca_5.Visible = true;
+                forca_2.Visible = true;
+                forca_1.Visible = true;
+                forca_3.Visible = true;
+                forca_13.Visible = true;
 
 
         }
@@ -294,11 +300,15 @@ namespace apListaLigada
         {
             int pontos = 0;
             pontos =+ x;
+            pontos_lbl.Text = $"{pontos}";
+
         }
         
+
+
         private void Letra_Click(object sender, EventArgs e)
         {
-            string palavraSelecionada = lista1.Atual.Info.TxtPalavra;
+            string palavraSelecionada = lista1.Atual.Info.TxtPalavra.Trim().ToUpper();
             int erros = 0;
             Button botaoClicado = sender as Button;
             bool[] letrasAcertadas = new bool[palavraSelecionada.Length];
@@ -333,13 +343,23 @@ namespace apListaLigada
             else
             {
                 Pontuou(-1); // Perde 1 ponto por erro
+                erros++;
+                erros_lbl.Text = $"{erros}";
                 // Mostrar parte da forca correspondente ao erro
                 if (erros > 0 && erros <= 8)
                 {
-                    //if (partesForca != null && erros - 1 < partesForca.Length && partesForca[erros - 1] != null)
-                    //{
-                      //  partesForca[erros - 1].Visible = true;
-                    //}
+                    switch (erros)
+                    {
+                        case 1: cabecaNaoMorta.Visible = true; break;
+                        case 2: queixo.Visible = true; break;
+                        case 3: corpo.Visible = true; break;
+                        case 4: maoDireita.Visible = true; break;
+                        case 5: maoEsquerda.Visible = true; break;
+                        case 6: pelvis.Visible = true; break;
+                        case 7: peDireito.Visible = true; break;
+                        case 8: peEsquerdo.Visible = true; break;
+                    }
+
                 }
 
                 // Verificar condição de derrota por erros
@@ -359,15 +379,25 @@ namespace apListaLigada
 
         private void dica_Click(object sender, EventArgs e)
         {
+            
 
         }
 
         private void dica_chk_CheckedChanged(object sender, EventArgs e)
         {
+            if (dica_chk.Checked)
+            {
+                dica_lbl.Text = lista1.Atual.Info.TxtDica;
+            }
 
         }
 
         private void dica_lbl_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pontos_lbl_Click(object sender, EventArgs e)
         {
 
         }
