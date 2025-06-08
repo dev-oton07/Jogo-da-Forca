@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 
 namespace apListaLigada
@@ -284,89 +285,113 @@ namespace apListaLigada
 
             for (int i = 0; i < palavraSelecionada.Length; i++)
             {
-                dataGridView1.Columns[i].Name = "col" + i;
+                dataGridView1.Columns[i].Name = "" + i;
                
             }
             btn_Iniciar.Enabled = true;
-                forca_5.Visible = true;
-                forca_2.Visible = true;
-                forca_1.Visible = true;
-                forca_3.Visible = true;
-                forca_13.Visible = true;
+                
 
 
         }
+        int pontos = 0;
+        int erros = 0;
+        
+
         private void Pontuou(int x)
         {
-            int pontos = 0;
-            pontos =+ x;
+            pontos += x;
             pontos_lbl.Text = $"{pontos}";
 
+        }
+        private void Errou(int y)
+        {
+            erros += y;
+            erros_lbl.Text = $"{erros}";
+            // Mostrar parte da forca correspondente ao erro
+            if (erros > 0 && erros <= 8)
+            {
+                switch (erros)
+                {
+                    case 1: cabecaNaoMorta.Visible = true; break;
+                    case 2: queixo.Visible = true; break;
+                    case 3: corpo.Visible = true; break;
+                    case 4: maoDireita.Visible = true; break;
+                    case 5: maoEsquerda.Visible = true; break;
+                    case 6: pelvis.Visible = true; break;
+                    case 7: peDireito.Visible = true; break;
+                    case 8: peEsquerdo.Visible = true; break;
+                }
+
+            }
+
+            // Verificar condição de derrota por erros
+            if (erros >= 8)
+            {
+                tpCadastro.Enabled = false;
+                tpListagem.Enabled = false;
+                btn_Iniciar.Enabled = true;
+                erros_lbl.Text = "";
+                dica_lbl.Text = "";
+                pontos_lbl.Text = "";
+                // Perdeu
+                //animação de morte
+            }
+
+        }
+        private bool Ganhou()
+        {
+            for (int i = 0; i < dataGridView1.ColumnCount; i++)
+            {
+                var cellValue = dataGridView1.Rows[0].Cells[i].Value;
+                if (cellValue == null || string.IsNullOrWhiteSpace(cellValue.ToString()))
+                {
+                    return false; // Se alguma célula estiver vazia, a palavra ainda não foi completada
+                }
+            }
+            
+            return true; // Todas as células estão preenchidas
         }
         
 
 
+
         private void Letra_Click(object sender, EventArgs e)
         {
-            string palavraSelecionada = lista1.Atual.Info.TxtPalavra.Trim().ToUpper();
-            int erros = 0;
+            
             Button botaoClicado = sender as Button;
-            bool[] letrasAcertadas = new bool[palavraSelecionada.Length];
+            string palavraSelecionada = lista1.Atual.Info.TxtPalavra.Trim().ToUpper();
             botaoClicado.Enabled = false; // Desabilitar botão após clique
             char letra = botaoClicado.Text.ToUpper()[0]; // Pegar a letra (já está em maiúscula nos botões)
             bool acertouLetra = false;
             for (int i = 0; i < palavraSelecionada.Length; i++)
             {
-                
                 // Compara a letra clicada com a letra na palavra (já sem acentos e maiúscula)
                 if (palavraSelecionada[i] == letra)
                 {
-                    if (!letrasAcertadas[i]) // Só processa se ainda não foi acertada
-                    {
-                        if (dataGridView1 != null) dataGridView1.Rows[0].Cells[i].Value = letra.ToString();
-                        letrasAcertadas[i] = true;
-                        acertouLetra = true;
-
-                    }
+                    if (dataGridView1 != null) dataGridView1.Rows[0].Cells[i].Value = letra.ToString();
+                    acertouLetra = true;
                 }
             }
 
             if (acertouLetra)
             {
+                
                 Pontuou(1); // Ganha 1 ponto por letra correta (primeira vez)
-                // Verificar condição de vitória
-                if (letrasAcertadas.All(acerto => acerto == true)) // Verifica se todas as posições são true
+                if (Ganhou() == true)
                 {
-                    //FimDeJogo
-                }
+                    tpCadastro.Enabled = false;
+                    tpListagem.Enabled = false;
+                    btn_Iniciar.Enabled = true;
+                    erros_lbl.Text = "";
+                    dica_lbl.Text = "";
+                    pontos_lbl.Text = "";
+                }// Verificar condição de vitória
+                
             }
             else
             {
                 Pontuou(-1); // Perde 1 ponto por erro
-                erros++;
-                erros_lbl.Text = $"{erros}";
-                // Mostrar parte da forca correspondente ao erro
-                if (erros > 0 && erros <= 8)
-                {
-                    switch (erros)
-                    {
-                        case 1: cabecaNaoMorta.Visible = true; break;
-                        case 2: queixo.Visible = true; break;
-                        case 3: corpo.Visible = true; break;
-                        case 4: maoDireita.Visible = true; break;
-                        case 5: maoEsquerda.Visible = true; break;
-                        case 6: pelvis.Visible = true; break;
-                        case 7: peDireito.Visible = true; break;
-                        case 8: peEsquerdo.Visible = true; break;
-                    }
-
-                }
-
-                // Verificar condição de derrota por erros
-                if (erros >= 8)
-                {
-                     // Perdeu
-                }
+                Errou(1);
             }
 
         }
@@ -388,6 +413,7 @@ namespace apListaLigada
             if (dica_chk.Checked)
             {
                 dica_lbl.Text = lista1.Atual.Info.TxtDica;
+                //inicio do cronometro
             }
 
         }
