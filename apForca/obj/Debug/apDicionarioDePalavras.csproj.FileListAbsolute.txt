@@ -18,3 +18,14 @@ C:\Users\u24124\Documents\GitHub\Jogo-da-Forca\apForca\obj\Debug\apDicionarioDeP
 C:\Users\u24124\Documents\GitHub\Jogo-da-Forca\apForca\obj\Debug\apDicionarioDePalavras.csproj.CoreCompileInputs.cache
 C:\Users\u24124\Documents\GitHub\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.exe
 C:\Users\u24124\Documents\GitHub\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.pdb
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\bin\Debug\apListaLigada.exe.config
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\bin\Debug\apListaLigada.exe
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\bin\Debug\apListaLigada.pdb
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apDicionarioDePalavras.csproj.AssemblyReference.cache
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.FrmForca.resources
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.Properties.Resources.resources
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apDicionarioDePalavras.csproj.GenerateResource.cache
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apDicionarioDePalavras.csproj.CoreCompileInputs.cache
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.exe
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.pdb
+C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\bin\Debug\Resources\Forca__13.gif
