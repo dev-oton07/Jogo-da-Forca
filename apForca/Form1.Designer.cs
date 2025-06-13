@@ -505,6 +505,7 @@
             this.peDireito.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.peDireito.TabIndex = 68;
             this.peDireito.TabStop = false;
+            this.peDireito.Visible = false;
             this.peDireito.Click += new System.EventHandler(this.peDireito_Click);
             // 
             // peEsquerdo
@@ -516,6 +517,7 @@
             this.peEsquerdo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.peEsquerdo.TabIndex = 67;
             this.peEsquerdo.TabStop = false;
+            this.peEsquerdo.Visible = false;
             // 
             // pelvis
             // 
@@ -526,6 +528,7 @@
             this.pelvis.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.pelvis.TabIndex = 66;
             this.pelvis.TabStop = false;
+            this.pelvis.Visible = false;
             // 
             // maoEsquerda
             // 
@@ -536,6 +539,7 @@
             this.maoEsquerda.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.maoEsquerda.TabIndex = 65;
             this.maoEsquerda.TabStop = false;
+            this.maoEsquerda.Visible = false;
             // 
             // maoDireita
             // 
@@ -546,6 +550,7 @@
             this.maoDireita.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.maoDireita.TabIndex = 64;
             this.maoDireita.TabStop = false;
+            this.maoDireita.Visible = false;
             this.maoDireita.Click += new System.EventHandler(this.maoDireita_Click);
             // 
             // corpo
@@ -557,6 +562,7 @@
             this.corpo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.corpo.TabIndex = 63;
             this.corpo.TabStop = false;
+            this.corpo.Visible = false;
             this.corpo.Click += new System.EventHandler(this.corpo_Click);
             // 
             // queixo
@@ -568,6 +574,7 @@
             this.queixo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.queixo.TabIndex = 62;
             this.queixo.TabStop = false;
+            this.queixo.Visible = false;
             // 
             // cabecaNaoMorta
             // 
@@ -578,6 +585,7 @@
             this.cabecaNaoMorta.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.cabecaNaoMorta.TabIndex = 61;
             this.cabecaNaoMorta.TabStop = false;
+            this.cabecaNaoMorta.Visible = false;
             this.cabecaNaoMorta.Click += new System.EventHandler(this.cabecaNaoMorta_Click);
             // 
             // btn_Iniciar
@@ -1197,7 +1205,6 @@
             this.forca_5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.forca_5.TabIndex = 4;
             this.forca_5.TabStop = false;
-            this.forca_5.Click += new System.EventHandler(this.forca_5_Click);
             // 
             // forca_13
             // 
@@ -1238,7 +1245,6 @@
             this.forca_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.forca_1.TabIndex = 0;
             this.forca_1.TabStop = false;
-            this.forca_1.Click += new System.EventHandler(this.forca_1_Click);
             // 
             // statusStrip1
             // 
@@ -1269,10 +1275,6 @@
             this.imageList1.ColorDepth = System.Windows.Forms.ColorDepth.Depth8Bit;
             this.imageList1.ImageSize = new System.Drawing.Size(16, 16);
             this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
-            // 
-            // tmrTempo
-            // 
-            this.tmrTempo.Tick += new System.EventHandler(this.trmTempo_Tick);
             // 
             // FrmForca
             // 

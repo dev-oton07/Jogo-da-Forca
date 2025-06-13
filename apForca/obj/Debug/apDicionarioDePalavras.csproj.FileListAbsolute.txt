@@ -29,3 +29,4 @@ C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apDicion
 C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.exe
 C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\obj\Debug\apListaLigada.pdb
 C:\Users\u24132\source\repos\dev-oton07\Jogo-da-Forca\apForca\bin\Debug\Resources\Forca__13.gif
+C:\Users\u24124\Documents\GitHub\Jogo-da-Forca\apForca\bin\Debug\Resources\Forca__13.gif

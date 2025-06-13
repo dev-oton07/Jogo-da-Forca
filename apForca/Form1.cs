@@ -15,6 +15,18 @@ namespace apListaLigada
         public FrmForca()
         {
             InitializeComponent();
+            List<PictureBox> listaDeErros;
+            listaDeErros = new List<PictureBox>
+            {
+                cabecaNaoMorta,
+                queixo,
+                corpo,
+                maoEsquerda,
+                maoDireita,
+                pelvis,
+                peEsquerdo,
+                peDireito
+            };
         }
 
         private void btnLerArquivo1_Click(object sender, EventArgs e)
@@ -288,7 +300,7 @@ namespace apListaLigada
                 dataGridView1.Columns[i].Name = "" + i;
                
             }
-            btn_Iniciar.Enabled = true;
+            btn_Iniciar.Enabled = false;
                 
 
 
@@ -327,6 +339,7 @@ namespace apListaLigada
             // Verificar condição de derrota por erros
             if (erros >= 8)
             {
+                MessageBox.Show("Você perdeu");
                 tpCadastro.Enabled = false;
                 tpListagem.Enabled = false;
                 btn_Iniciar.Enabled = true;
@@ -379,6 +392,7 @@ namespace apListaLigada
                 Pontuou(1); // Ganha 1 ponto por letra correta (primeira vez)
                 if (Ganhou() == true)
                 {
+                    MessageBox.Show("Parabens você acertou");
                     tpCadastro.Enabled = false;
                     tpListagem.Enabled = false;
                     btn_Iniciar.Enabled = true;
