@@ -91,7 +91,9 @@
     <None Include="Resources\Forca__02.gif" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Forca__03.gif" />
+    <EmbeddedResource Include="Resources\Forca__03.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\Forca__13.gif">

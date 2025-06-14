@@ -11,11 +11,13 @@ namespace apListaLigada
     public partial class FrmForca : Form
     {
         ListaDupla<Palavra> lista1;
+        int tempoRestante = 60; // Tempo para o cronômetro (em segundos)
+        private List<PictureBox> listaDeErros;
 
         public FrmForca()
         {
             InitializeComponent();
-            List<PictureBox> listaDeErros;
+
             listaDeErros = new List<PictureBox>
             {
                 cabecaNaoMorta,
@@ -27,6 +29,26 @@ namespace apListaLigada
                 peEsquerdo,
                 peDireito
             };
+
+            // Oculta todas as partes da forca no início
+            cabecaNaoMorta.Visible = false;
+            queixo.Visible = false;
+            corpo.Visible = false;
+            maoEsquerda.Visible = false;
+            maoDireita.Visible = false;
+            pelvis.Visible = false;
+            peEsquerdo.Visible = false;
+            peDireito.Visible = false;
+
+            // Mostra as partes da forca
+            forca_13.Visible = true;
+            forca_3.Visible = true;
+            forca_1.Visible = true;
+            forca_2.Visible = true;
+            forca_5.Visible = true;
+            forca_8.Visible = true;
+            forca_9.Visible = true;
+
         }
 
         private void btnLerArquivo1_Click(object sender, EventArgs e)
@@ -279,6 +301,16 @@ namespace apListaLigada
 
         private void iniciar_btn_Click(object sender, EventArgs e)
         {
+            if (tempoRestante != 60)
+            {
+                tempoRestante = 60; // Reiniciar o tempo restante para 60 segundos
+
+            }
+            if (dica_chk.Checked)
+            {
+                dica_chk.Checked = false;
+            }
+            
             tpCadastro.Enabled = false;
             tpListagem.Enabled = false;
 
@@ -392,6 +424,7 @@ namespace apListaLigada
                 Pontuou(1); // Ganha 1 ponto por letra correta (primeira vez)
                 if (Ganhou() == true)
                 {
+                    tmrTempo.Stop(); // Parar o cronômetro se ganhou
                     MessageBox.Show("Parabens você acertou");
                     tpCadastro.Enabled = false;
                     tpListagem.Enabled = false;
@@ -404,6 +437,7 @@ namespace apListaLigada
             }
             else
             {
+                tmrTempo.Stop(); // Parar o cronômetro se errou
                 Pontuou(-1); // Perde 1 ponto por erro
                 Errou(1);
             }
@@ -427,7 +461,15 @@ namespace apListaLigada
             if (dica_chk.Checked)
             {
                 dica_lbl.Text = lista1.Atual.Info.TxtDica;
+
                 //inicio do cronometro
+
+                tempo_lbl.Text = tempoRestante.ToString() + "s";
+                tmrTempo.Interval = 1000;
+                tmrTempo.Start();
+            }
+            else {
+                tmrTempo.Stop();
             }
 
         }
@@ -440,6 +482,20 @@ namespace apListaLigada
         private void pontos_lbl_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void tmrTempo_Tick(object sender, EventArgs e)
+        {
+            tempoRestante--; // Para o tempo ir diminuindo a cada segundo
+            tempo_lbl.Text = tempoRestante.ToString() + "s";
+
+            if (tempoRestante == 0) // Tempo esgotado
+            {
+                tmrTempo.Stop();
+                tempo_lbl.Text = "Tempo esgotado!";
+                Ganhou();
+            }
+            
         }
     }
 }

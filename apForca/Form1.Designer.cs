@@ -57,6 +57,7 @@
             this.rbFrente = new System.Windows.Forms.RadioButton();
             this.lsbDados = new System.Windows.Forms.ListBox();
             this.tpForca = new System.Windows.Forms.TabPage();
+            this.forca_13 = new System.Windows.Forms.PictureBox();
             this.peDireito = new System.Windows.Forms.PictureBox();
             this.peEsquerdo = new System.Windows.Forms.PictureBox();
             this.pelvis = new System.Windows.Forms.PictureBox();
@@ -122,7 +123,6 @@
             this.forca_9 = new System.Windows.Forms.PictureBox();
             this.forca_8 = new System.Windows.Forms.PictureBox();
             this.forca_5 = new System.Windows.Forms.PictureBox();
-            this.forca_13 = new System.Windows.Forms.PictureBox();
             this.forca_3 = new System.Windows.Forms.PictureBox();
             this.forca_2 = new System.Windows.Forms.PictureBox();
             this.forca_1 = new System.Windows.Forms.PictureBox();
@@ -137,6 +137,7 @@
             this.tpListagem.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.tpForca.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.forca_13)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.peDireito)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.peEsquerdo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pelvis)).BeginInit();
@@ -149,7 +150,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.forca_9)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_8)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_5)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.forca_13)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_1)).BeginInit();
@@ -235,7 +235,7 @@
             // 
             this.btnProximo.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnProximo.Name = "btnProximo";
-            this.btnProximo.Size = new System.Drawing.Size(56, 22);
+            this.btnProximo.Size = new System.Drawing.Size(55, 22);
             this.btnProximo.Text = "Próximo";
             this.btnProximo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnProximo.Click += new System.EventHandler(this.btnProximo_Click);
@@ -299,7 +299,7 @@
             // 
             this.btnExcluir.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnExcluir.Name = "btnExcluir";
-            this.btnExcluir.Size = new System.Drawing.Size(46, 22);
+            this.btnExcluir.Size = new System.Drawing.Size(45, 22);
             this.btnExcluir.Text = "Excluir";
             this.btnExcluir.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnExcluir.Click += new System.EventHandler(this.btnExcluir_Click);
@@ -418,6 +418,7 @@
             // 
             // tpForca
             // 
+            this.tpForca.Controls.Add(this.forca_13);
             this.tpForca.Controls.Add(this.peDireito);
             this.tpForca.Controls.Add(this.peEsquerdo);
             this.tpForca.Controls.Add(this.pelvis);
@@ -483,7 +484,6 @@
             this.tpForca.Controls.Add(this.forca_9);
             this.tpForca.Controls.Add(this.forca_8);
             this.tpForca.Controls.Add(this.forca_5);
-            this.tpForca.Controls.Add(this.forca_13);
             this.tpForca.Controls.Add(this.forca_3);
             this.tpForca.Controls.Add(this.forca_2);
             this.tpForca.Controls.Add(this.forca_1);
@@ -495,6 +495,17 @@
             this.tpForca.Text = "Forca";
             this.tpForca.UseVisualStyleBackColor = true;
             this.tpForca.Click += new System.EventHandler(this.tpForca_Click);
+            // 
+            // forca_13
+            // 
+            this.forca_13.BackgroundImage = global::apListaLigada.Properties.Resources.Forca__13;
+            this.forca_13.Image = global::apListaLigada.Properties.Resources.Forca__13;
+            this.forca_13.Location = new System.Drawing.Point(20, 272);
+            this.forca_13.Name = "forca_13";
+            this.forca_13.Size = new System.Drawing.Size(69, 160);
+            this.forca_13.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.forca_13.TabIndex = 3;
+            this.forca_13.TabStop = false;
             // 
             // peDireito
             // 
@@ -579,7 +590,7 @@
             // cabecaNaoMorta
             // 
             this.cabecaNaoMorta.Image = global::apListaLigada.Properties.Resources.Forca_05;
-            this.cabecaNaoMorta.Location = new System.Drawing.Point(137, 147);
+            this.cabecaNaoMorta.Location = new System.Drawing.Point(137, 143);
             this.cabecaNaoMorta.Name = "cabecaNaoMorta";
             this.cabecaNaoMorta.Size = new System.Drawing.Size(101, 94);
             this.cabecaNaoMorta.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
@@ -1206,16 +1217,6 @@
             this.forca_5.TabIndex = 4;
             this.forca_5.TabStop = false;
             // 
-            // forca_13
-            // 
-            this.forca_13.Image = global::apListaLigada.Properties.Resources.Forca__13;
-            this.forca_13.Location = new System.Drawing.Point(20, 272);
-            this.forca_13.Name = "forca_13";
-            this.forca_13.Size = new System.Drawing.Size(69, 160);
-            this.forca_13.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.forca_13.TabIndex = 3;
-            this.forca_13.TabStop = false;
-            // 
             // forca_3
             // 
             this.forca_3.Image = global::apListaLigada.Properties.Resources.Forca__03;
@@ -1276,6 +1277,10 @@
             this.imageList1.ImageSize = new System.Drawing.Size(16, 16);
             this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
             // 
+            // tmrTempo
+            // 
+            this.tmrTempo.Tick += new System.EventHandler(this.tmrTempo_Tick);
+            // 
             // FrmForca
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1298,6 +1303,7 @@
             this.groupBox1.PerformLayout();
             this.tpForca.ResumeLayout(false);
             this.tpForca.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.forca_13)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.peDireito)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.peEsquerdo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pelvis)).EndInit();
@@ -1310,7 +1316,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.forca_9)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_8)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_5)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.forca_13)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.forca_1)).EndInit();
