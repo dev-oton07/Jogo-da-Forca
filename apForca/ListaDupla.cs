@@ -11,7 +11,6 @@ public class ListaDupla<Dado>
                 atual,anterior;   // é usado para percorrer a lista e mostrar
                                   // o nó que está sendo visitado a cada momento
   int quantosNos;
-  bool primeiroAcessoDoPercurso;
   int numeroDoNoAtual;    // "índice" do nó apontado por atual
 
   public void PosicionarNoInicio()
@@ -28,6 +27,9 @@ public class ListaDupla<Dado>
 
   public void Avancar()
   {
+        if (atual == null)
+            PosicionarEm(numeroDoNoAtual);  // Existe() pode ter deixado atual nulo
+
         if (atual != ultimo)
         {
             atual = atual.Prox;
@@ -37,6 +39,9 @@ public class ListaDupla<Dado>
 
   public void Retroceder()
   {
+        if (atual == null)
+            PosicionarEm(numeroDoNoAtual);  // Existe() pode ter deixado atual nulo
+
         if (atual != primeiro)
         {
             atual = atual.Ant;
@@ -80,22 +85,24 @@ public class ListaDupla<Dado>
   public List<Dado> Listagem(Direcao qualDirecao)
   {
     var dados = new List<Dado>();
+    // usa um ponteiro local para não alterar o nó atual (usado na navegação da tela)
+    NoDuplo<Dado> noVisitado;
     if (qualDirecao == Direcao.paraFrente)
     {
-      atual = primeiro;     // posiciona ponteiro de percurso no 1o nó
-      while (atual != null) // enquanto houver nós a visitar
+      noVisitado = primeiro;     // posiciona ponteiro de percurso no 1o nó
+      while (noVisitado != null) // enquanto houver nós a visitar
       {
-        dados.Add(atual.Info);  // inclui no listbox os dados do nó visitado agora
-        atual = atual.Prox;     // avança o ponteiro de percurso para o nó seguinte
+        dados.Add(noVisitado.Info);  // inclui no listbox os dados do nó visitado agora
+        noVisitado = noVisitado.Prox; // avança o ponteiro de percurso para o nó seguinte
       }
     }
     else
     {
-      atual = ultimo;       // posiciona ponteiro de percurso no último nó
-      while (atual != null) // enquanto houver nós a visitar
+      noVisitado = ultimo;       // posiciona ponteiro de percurso no último nó
+      while (noVisitado != null) // enquanto houver nós a visitar
       {
-        dados.Add(atual.Info);  // inclui no listbox os dados do nó visitado agora
-        atual = atual.Ant;      // retrocede o ponteiro de percurso para o nó anterior
+        dados.Add(noVisitado.Info);  // inclui no listbox os dados do nó visitado agora
+        noVisitado = noVisitado.Ant; // retrocede o ponteiro de percurso para o nó anterior
       }
     }
     return dados;
@@ -105,7 +112,6 @@ public class ListaDupla<Dado>
   {
     primeiro = ultimo = atual = anterior = null;
     quantosNos = numeroDoNoAtual = 0;
-    primeiroAcessoDoPercurso = false;
   }
 
   public bool EstaVazia
@@ -131,6 +137,8 @@ public class ListaDupla<Dado>
 
     if (EstaVazia)
        ultimo = novoNo;
+    else
+       primeiro.Ant = novoNo;   // o antigo primeiro passa a apontar para trás, para o novo nó
 
     novoNo.Prox = primeiro;
     primeiro    = novoNo;
@@ -157,30 +165,9 @@ public class ListaDupla<Dado>
     quantosNos++;
   }
 
-  public void InserirAposFim(NoDuplo<Dado> noExistente)
-  {
-        if (noExistente != null)
-        {
-            if (EstaVazia) 
-            { 
-                primeiro = noExistente;
-                anterior = null; 
-            }
-            else
-            {
-                ultimo.Prox = noExistente;
-                noExistente = ultimo;
-            }
-
-            ultimo = noExistente;
-            noExistente.Prox = null;
-            quantosNos++;
-        }
-  }
-
   public bool Existe(Dado outroProcurado)
   {
-    //anterior = null;
+    anterior = null;
     atual = primeiro;
 
     //	Em seguida, é verificado se a lista está vazia. Caso esteja, é
@@ -199,7 +186,7 @@ public class ListaDupla<Dado>
     // portanto, dado procurado não existe
     if (outroProcurado.CompareTo(ultimo.Info) > 0)
     {
-      // anterior = ultimo;
+      anterior = ultimo;
       atual = null;
       return false;
     }
@@ -210,6 +197,7 @@ public class ListaDupla<Dado>
     //	ainda não achou a chave procurada nem chegamos ao final da lista
     bool achou = false;
     bool fim = false;
+    int indice = 0;   // posição (0, 1, 2...) do nó atual durante a busca
 
     //	repete os comandos abaixo enquanto não achou o RA nem chegou ao
     //	final da pesquisa
@@ -236,8 +224,9 @@ public class ListaDupla<Dado>
             // então a pesquisa continua, de maneira que o apontador
             // anterior deve apontar o nó atual e o apontador atual
             // deve seguir para o nó seguinte
-        //    anterior = atual;
+            anterior = atual;
             atual = atual.Prox;
+            indice++;
           }
 
     // por fim, caso a pesquisa tenha terminado, o apontador atual
@@ -245,6 +234,9 @@ public class ListaDupla<Dado>
     // encontrada, ou aponta o nó onde ela deveria estar para manter a
     // ordenação da lista. O apontador anterior aponta o nó anterior
     // ao atual
+    if (achou)
+       numeroDoNoAtual = indice;  // mantém o índice coerente com o nó encontrado
+
     return achou;   // devolve o valor da variável achou, que indica
   }
 
@@ -263,11 +255,11 @@ public class ListaDupla<Dado>
       InserirAntesDoInicio(dados);  // dado ficará como primeiro da lista
     else
         // testa se nova chave < primeira chave
-        if (/*anterior == null && */ atual != null)
+        if (anterior == null)
           InserirAntesDoInicio(dados); // liga novo nó antes do primeiro
         else
           // testa se nova chave > última chave
-          if (/*anterior != null && */ atual == null)
+          if (atual == null)
             InserirAposFim(dados);
           else
             InserirNoMeio(dados);  // insere entre os nós anterior e atual
@@ -281,7 +273,9 @@ public class ListaDupla<Dado>
 
     var novo = new NoDuplo<Dado>(dados);
     anterior.Prox = novo;   // liga anterior ao novo
+    novo.Ant = anterior;
     novo.Prox = atual;      // e novo no atual
+    atual.Ant = novo;
 
     if (anterior == ultimo)  // se incluiu ao final da lista,
        ultimo = novo;        // atualiza o apontador ultimo
@@ -305,6 +299,8 @@ public class ListaDupla<Dado>
       primeiro = primeiro.Prox;
       if (primeiro == null)  // removemos o único nó da lista
         ultimo = null;
+      else
+        primeiro.Ant = null;
     }
     else
       if (atual == ultimo)
@@ -315,6 +311,7 @@ public class ListaDupla<Dado>
       else     // nó interno a ser excluido
       {
         anterior.Prox = atual.Prox;
+        atual.Prox.Ant = anterior;
       }
 
     quantosNos--;
@@ -323,14 +320,15 @@ public class ListaDupla<Dado>
 
   public void GravarDados(string nomeArq)
   {
-    var arquivo = new StreamWriter(nomeArq);
-    atual = primeiro;
-    while (atual != null) 
+    using (var arquivo = new StreamWriter(nomeArq))
     {
-      arquivo.WriteLine(atual.Info.FormatoDeArquivo());
-      atual = atual.Prox;
+      var noVisitado = primeiro;
+      while (noVisitado != null)
+      {
+        arquivo.WriteLine(noVisitado.Info.FormatoDeArquivo());
+        noVisitado = noVisitado.Prox;
+      }
     }
-    arquivo.Close();
   }
 
 }

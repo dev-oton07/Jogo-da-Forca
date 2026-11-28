@@ -293,7 +293,6 @@
             this.btnCancelar.Size = new System.Drawing.Size(57, 22);
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
             // 
             // btnExcluir
             // 
@@ -355,7 +354,6 @@
             this.label1.Size = new System.Drawing.Size(61, 17);
             this.label1.TabIndex = 5;
             this.label1.Text = "Palavra:";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // tpListagem
             // 
@@ -390,7 +388,6 @@
             this.rbTras.Text = "Decrescente";
             this.rbTras.UseVisualStyleBackColor = true;
             this.rbTras.CheckedChanged += new System.EventHandler(this.rbTras_CheckedChanged);
-            this.rbTras.Click += new System.EventHandler(this.rbTras_Click);
             // 
             // rbFrente
             // 
@@ -404,7 +401,6 @@
             this.rbFrente.Text = "Crescente";
             this.rbFrente.UseVisualStyleBackColor = true;
             this.rbFrente.CheckedChanged += new System.EventHandler(this.rbFrente_CheckedChanged);
-            this.rbFrente.Click += new System.EventHandler(this.rbFrente_Click);
             // 
             // lsbDados
             // 
@@ -494,7 +490,6 @@
             this.tpForca.TabIndex = 2;
             this.tpForca.Text = "Forca";
             this.tpForca.UseVisualStyleBackColor = true;
-            this.tpForca.Click += new System.EventHandler(this.tpForca_Click);
             // 
             // forca_13
             // 
@@ -517,7 +512,6 @@
             this.peDireito.TabIndex = 68;
             this.peDireito.TabStop = false;
             this.peDireito.Visible = false;
-            this.peDireito.Click += new System.EventHandler(this.peDireito_Click);
             // 
             // peEsquerdo
             // 
@@ -562,7 +556,6 @@
             this.maoDireita.TabIndex = 64;
             this.maoDireita.TabStop = false;
             this.maoDireita.Visible = false;
-            this.maoDireita.Click += new System.EventHandler(this.maoDireita_Click);
             // 
             // corpo
             // 
@@ -574,7 +567,6 @@
             this.corpo.TabIndex = 63;
             this.corpo.TabStop = false;
             this.corpo.Visible = false;
-            this.corpo.Click += new System.EventHandler(this.corpo_Click);
             // 
             // queixo
             // 
@@ -597,7 +589,6 @@
             this.cabecaNaoMorta.TabIndex = 61;
             this.cabecaNaoMorta.TabStop = false;
             this.cabecaNaoMorta.Visible = false;
-            this.cabecaNaoMorta.Click += new System.EventHandler(this.cabecaNaoMorta_Click);
             // 
             // btn_Iniciar
             // 
@@ -674,7 +665,6 @@
             this.pontos_lbl.Size = new System.Drawing.Size(35, 18);
             this.pontos_lbl.TabIndex = 54;
             this.pontos_lbl.Text = "___";
-            this.pontos_lbl.Click += new System.EventHandler(this.pontos_lbl_Click);
             // 
             // label3
             // 
@@ -696,7 +686,6 @@
             this.dica_lbl.Size = new System.Drawing.Size(408, 17);
             this.dica_lbl.TabIndex = 52;
             this.dica_lbl.Text = "__________________________________________________";
-            this.dica_lbl.Click += new System.EventHandler(this.dica_lbl_Click);
             // 
             // dica
             // 
@@ -708,7 +697,6 @@
             this.dica.Size = new System.Drawing.Size(45, 18);
             this.dica.TabIndex = 51;
             this.dica.Text = "Dica:";
-            this.dica.Click += new System.EventHandler(this.dica_Click);
             // 
             // dataGridView1
             // 
@@ -793,6 +781,7 @@
             this.Í_btn.TabIndex = 43;
             this.Í_btn.Text = "Í";
             this.Í_btn.UseVisualStyleBackColor = false;
+            this.Í_btn.Click += new System.EventHandler(this.Letra_Click);
             // 
             // Ê_btn
             // 
@@ -1161,7 +1150,6 @@
             this.nome_lbl.Size = new System.Drawing.Size(79, 17);
             this.nome_lbl.TabIndex = 9;
             this.nome_lbl.Text = "Seu nome:";
-            this.nome_lbl.Click += new System.EventHandler(this.nome_lbl_Click);
             // 
             // adivinhe_lbl
             // 
@@ -1173,7 +1161,6 @@
             this.adivinhe_lbl.Size = new System.Drawing.Size(244, 32);
             this.adivinhe_lbl.TabIndex = 8;
             this.adivinhe_lbl.Text = "Adivinhe a palavra!";
-            this.adivinhe_lbl.Click += new System.EventHandler(this.label3_Click);
             // 
             // forca_lbl
             // 
@@ -1185,7 +1172,6 @@
             this.forca_lbl.Size = new System.Drawing.Size(198, 89);
             this.forca_lbl.TabIndex = 7;
             this.forca_lbl.Text = "Forca!";
-            this.forca_lbl.Click += new System.EventHandler(this.forca_Click);
             // 
             // forca_9
             // 
@@ -1291,8 +1277,8 @@
             this.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "FrmForca";
             this.Text = "Manutenção de Dicionário";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FrmAlunos_FormClosing);
-            this.Load += new System.EventHandler(this.FrmAlunos_Load);
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FrmForca_FormClosing);
+            this.Load += new System.EventHandler(this.FrmForca_Load);
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
             this.tabControl1.ResumeLayout(false);

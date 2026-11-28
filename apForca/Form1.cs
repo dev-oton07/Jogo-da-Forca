@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Windows.Forms;
 
 namespace apListaLigada
@@ -11,34 +10,18 @@ namespace apListaLigada
     public partial class FrmForca : Form
     {
         ListaDupla<Palavra> lista1;
-        int tempoRestante = 60; // Tempo para o cronômetro (em segundos)
-        private List<PictureBox> listaDeErros;
+        const int duracaoPartidaEmSegundos = 120; // Tempo da partida (em segundos)
+        int tempoRestante = duracaoPartidaEmSegundos;
+        bool partidaEmAndamento = false;
+        string palavraSecreta = "";   // palavra sorteada na partida atual (em maiúsculas)
+        string dicaSecreta = "";      // dica da palavra sorteada
 
         public FrmForca()
         {
             InitializeComponent();
 
-            listaDeErros = new List<PictureBox>
-            {
-                cabecaNaoMorta,
-                queixo,
-                corpo,
-                maoEsquerda,
-                maoDireita,
-                pelvis,
-                peEsquerdo,
-                peDireito
-            };
-
-            // Oculta todas as partes da forca no início
-            cabecaNaoMorta.Visible = false;
-            queixo.Visible = false;
-            corpo.Visible = false;
-            maoEsquerda.Visible = false;
-            maoDireita.Visible = false;
-            pelvis.Visible = false;
-            peEsquerdo.Visible = false;
-            peDireito.Visible = false;
+            // Oculta todas as partes do boneco no início
+            EsconderBoneco();
 
             // Mostra as partes da forca
             forca_13.Visible = true;
@@ -51,10 +34,6 @@ namespace apListaLigada
 
         }
 
-        private void btnLerArquivo1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void FazerLeitura(ref ListaDupla<Palavra> qualLista)
         {
@@ -62,16 +41,30 @@ namespace apListaLigada
 
             if (dlgAbrir.ShowDialog() == DialogResult.OK)  // usuário pressionou botão Abrir?
             {
-                StreamReader arquivo = new StreamReader(dlgAbrir.FileName); // pedir ao usuário o nome do arquivo de entrada
-                string linha = "";
-                while (!arquivo.EndOfStream)  // enquanto não acabou o arquivo
+                int linhasIgnoradas = 0;
+                using (StreamReader arquivo = new StreamReader(dlgAbrir.FileName)) // pedir ao usuário o nome do arquivo de entrada
                 {
-                    linha = arquivo.ReadLine();
-                    Palavra palavraInserida = new Palavra(linha); // para cada linha, criar um objeto da classe de Palavra e Dica
-                    qualLista.InserirAposFim(palavraInserida); // e inseri - 0lo no final da lista duplamente ligada
-                }
-                arquivo.Close();
+                    while (!arquivo.EndOfStream)  // enquanto não acabou o arquivo
+                    {
+                        string linha = arquivo.ReadLine();
+                        if (string.IsNullOrWhiteSpace(linha))
+                            continue;   // linha em branco (ex.: final do arquivo) não é registro
 
+                        try
+                        {
+                            Palavra palavraInserida = new Palavra(linha); // para cada linha, criar um objeto da classe de Palavra e Dica
+                            // Inserção em ordem: Existe() só funciona corretamente em lista ordenada
+                            qualLista.InserirEmOrdem(palavraInserida);
+                        }
+                        catch (Exception)
+                        {
+                            linhasIgnoradas++;  // linha fora do formato (palavra muito curta/longa)
+                        }
+                    }
+                }
+
+                if (linhasIgnoradas > 0)
+                    MessageBox.Show($"{linhasIgnoradas} linha(s) fora do formato foram ignoradas na leitura.");
             }
         }
 
@@ -79,12 +72,20 @@ namespace apListaLigada
         {
             if (txtPalavra.Text != "" && txtDica.Text != "") // se o usuário digitou palavra e dica:
             {
-                var novaPalavra = new Palavra(txtPalavra.Text, txtDica.Text); // criar objeto da classe Palavra e Dica para busca
-                if (!lista1.InserirEmOrdem(novaPalavra)) // tentar incluir em ordem esse objeto na lista1
-                    MessageBox.Show("Palavra ja inserida."); // se não incluiu (já existe) avisar o usuário
-                else
-                    MessageBox.Show("Palavra incluida em ordem.");
-                ExibirRegistroAtual();
+                try
+                {
+                    var novaPalavra = new Palavra(txtPalavra.Text, txtDica.Text); // criar objeto da classe Palavra e Dica para busca
+                    if (!lista1.InserirEmOrdem(novaPalavra)) // tentar incluir em ordem esse objeto na lista1
+                        MessageBox.Show("Palavra ja inserida."); // se não incluiu (já existe) avisar o usuário
+                    else
+                        MessageBox.Show("Palavra incluida em ordem.");
+                    lista1.Existe(novaPalavra);  // posiciona o registro atual na palavra (nova ou já existente)
+                    ExibirRegistroAtual();
+                }
+                catch (Exception erro)
+                {
+                    MessageBox.Show(erro.Message);  // ex.: palavra com menos de 3 letras
+                }
             }
         }
 
@@ -92,12 +93,18 @@ namespace apListaLigada
         {
             if (txtPalavra.Text != "")   // se a palavra digitada não é vazia:
             {
-                var palavraProc = new Palavra(txtPalavra.Text, " "); // criar um objeto da classe de Palavra e Dica para busca
-                if (!lista1.Existe(palavraProc))// se a palavra existe na lista1, posicionar o ponteiro atual nesse nó e exibir o registro atual
-
-                    MessageBox.Show("Palavra não encontrada!"); // senão, avisar usuário que a palavra não existe
-                else
-                    ExibirRegistroAtual(); // exibir o nó atual
+                try
+                {
+                    var palavraProc = new Palavra(txtPalavra.Text, " "); // criar um objeto da classe de Palavra e Dica para busca
+                    if (!lista1.Existe(palavraProc))// se a palavra existe na lista1, posicionar o ponteiro atual nesse nó e exibir o registro atual
+                        MessageBox.Show("Palavra não encontrada!"); // senão, avisar usuário que a palavra não existe
+                    else
+                        ExibirRegistroAtual(); // exibir o nó atual
+                }
+                catch (Exception erro)
+                {
+                    MessageBox.Show(erro.Message);
+                }
             }
 
         }
@@ -111,21 +118,35 @@ namespace apListaLigada
                 // perguntar ao usuário se realmente deseja excluir essa palavra e dica
 
                 var result = MessageBox.Show(  // perguntar ao usuário se realmente deseja excluir essa palavra e dica
-                    $"Tem certeza que deseja remover a palavra {txtPalavra} e a dica {txtDica}?", //mensagem de questionamento
+                    $"Tem certeza que deseja remover a palavra {txtPalavra.Text.Trim()} e a dica {txtDica.Text}?", //mensagem de questionamento
                     "Deseja Excluir?", //titulo da mensagem
                     MessageBoxButtons.YesNo, //opções de resposta
                     MessageBoxIcon.Question //icone de pergunta
                     );
                 if (result == DialogResult.Yes)
                 {
-                    
-                    lista1.Remover(new Palavra(txtPalavra.Text, "-")); // se sim, remover o nó atual da lista duplamente ligada e exibir o próximo nó
+                    try
+                    {
+                        // se sim, remover o nó atual da lista duplamente ligada
+                        if (lista1.Remover(new Palavra(txtPalavra.Text, "-")))
+                        {
+                            // Existe() (chamado em Remover) deixou NumeroDoNoAtual no índice removido:
+                            // o registro seguinte ocupa essa posição (ou o último, se removeu o final)
+                            if (!lista1.EstaVazia)
+                                lista1.PosicionarEm(Math.Min(lista1.NumeroDoNoAtual, lista1.QuantosNos - 1));
+                        }
+                        else
+                            MessageBox.Show("Palavra não encontrada!");
+                    }
+                    catch (Exception erro)
+                    {
+                        MessageBox.Show(erro.Message);
+                    }
                 }
-                else
-                    ExibirRegistroAtual(); // se não, manter como está
+                ExibirRegistroAtual(); // exibir o registro atual (ou limpar a tela se a lista ficou vazia)
             }
         }
-        private void FrmAlunos_FormClosing(object sender, FormClosingEventArgs e)
+        private void FrmForca_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (dlgSalvar.ShowDialog() == DialogResult.OK) // solicitar ao usuário que escolha o arquivo de saída
             {
@@ -147,17 +168,9 @@ namespace apListaLigada
             rbFrente.PerformClick();
         }
 
-        private void rbFrente_Click(object sender, EventArgs e)
-        {
-            
-        }
 
-        private void rbTras_Click(object sender, EventArgs e)
-        {
-            
-        }
 
-        private void FrmAlunos_Load(object sender, EventArgs e)
+        private void FrmForca_Load(object sender, EventArgs e)
         {
             FazerLeitura(ref lista1);   // fazer a leitura do arquivo escolhido pelo usuário e armazená-lo na lista1
             lista1.PosicionarNoInicio();// posicionar o ponteiro atual no início da lista duplamente ligada
@@ -195,10 +208,16 @@ namespace apListaLigada
             {
                 // acessar o nó atual e exibir seus campos em txtDica e txtPalavra
                 var palavraAtual = lista1[lista1.NumeroDoNoAtual];
-                txtPalavra.Text = palavraAtual.TxtPalavra;
+                txtPalavra.Text = palavraAtual.TxtPalavra.Trim();
                 txtDica.Text = palavraAtual.TxtDica;
 
                 slRegistro.Text = $"Registro: {lista1.NumeroDoNoAtual + 1}/{lista1.QuantosNos}"; // atualizar no status bar o número do registro atual / quantos nós na lista
+            }
+            else
+            {
+                txtPalavra.Text = "";
+                txtDica.Text = "";
+                slRegistro.Text = "Registro: 0/0";
             }
 
         }
@@ -219,10 +238,6 @@ namespace apListaLigada
             Close();
         }
 
-        private void btnCancelar_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void rbTras_CheckedChanged(object sender, EventArgs e)
         {
@@ -234,112 +249,86 @@ namespace apListaLigada
             ExibirDados(lista1, lsbDados, Direcao.paraFrente);
         }
 
-        private void tpForca_Click(object sender, EventArgs e)
+
+
+
+
+
+
+
+
+
+
+
+
+
+        private void EsconderBoneco()
         {
-
-        }
-
-        private void forca_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void adivinhe_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void nome_lbl_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void button1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button13_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cabecaNaoMorta_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void corpo_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void maoDireita_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void peDireito_Click(object sender, EventArgs e)
-        {
-
+            cabecaNaoMorta.Visible = false;
+            queixo.Visible = false;
+            corpo.Visible = false;
+            maoEsquerda.Visible = false;
+            maoDireita.Visible = false;
+            pelvis.Visible = false;
+            peEsquerdo.Visible = false;
+            peDireito.Visible = false;
         }
 
         private void iniciar_btn_Click(object sender, EventArgs e)
         {
-            if (tempoRestante != 60)
+            if (lista1 == null || lista1.EstaVazia)
             {
-                tempoRestante = 60; // Reiniciar o tempo restante para 60 segundos
-
+                MessageBox.Show("Não há palavras carregadas. Reinicie o programa e escolha o arquivo de palavras.");
+                return;
             }
+
+            // Reinicia o estado da partida anterior
+            pontos = 0;
+            erros = 0;
+            pontos_lbl.Text = "0";
+            erros_lbl.Text = "0";
+            dica_lbl.Text = "";
+            EsconderBoneco();
+            foreach (Button botaoLetra in tpForca.Controls.OfType<Button>().Where(b => b.Name.EndsWith("_btn")))
+                botaoLetra.Enabled = true;   // reabilita o teclado
+
             if (dica_chk.Checked)
             {
                 dica_chk.Checked = false;
             }
-            
+
             tpCadastro.Enabled = false;
             tpListagem.Enabled = false;
 
             Random random = new Random();
             int indicePalavraRandom = random.Next(lista1.QuantosNos);
             lista1.PosicionarEm(indicePalavraRandom);
-            string palavraSelecionada = lista1.Atual.Info.TxtPalavra.Trim().ToUpper();
+            // Guarda a palavra e a dica da partida: a navegação da lista não deve trocar a palavra durante o jogo
+            palavraSecreta = lista1.Atual.Info.TxtPalavra.Trim().ToUpper();
+            dicaSecreta = lista1.Atual.Info.TxtDica;
 
-            
             dataGridView1.Rows.Clear();
             dataGridView1.Columns.Clear();
             dataGridView1.ReadOnly = true; // Impedir edição direta
-            dataGridView1.ColumnCount = palavraSelecionada.Length;
+            dataGridView1.ColumnCount = palavraSecreta.Length;
             dataGridView1.RowHeadersVisible = false; // Esconder cabeçalho da linha
             dataGridView1.ColumnHeadersVisible = false; // Esconder cabeçalho da coluna
 
-            for (int i = 0; i < palavraSelecionada.Length; i++)
+            for (int i = 0; i < palavraSecreta.Length; i++)
             {
                 dataGridView1.Columns[i].Name = "" + i;
-               
             }
             btn_Iniciar.Enabled = false;
-                
 
-
+            // O cronômetro começa junto com a partida
+            partidaEmAndamento = true;
+            tempoRestante = duracaoPartidaEmSegundos;
+            tempo_lbl.Text = tempoRestante.ToString() + "s";
+            tmrTempo.Interval = 1000;
+            tmrTempo.Start();
         }
         int pontos = 0;
         int erros = 0;
-        
 
         private void Pontuou(int x)
         {
@@ -371,18 +360,27 @@ namespace apListaLigada
             // Verificar condição de derrota por erros
             if (erros >= 8)
             {
-                MessageBox.Show("Você perdeu");
-                tpCadastro.Enabled = false;
-                tpListagem.Enabled = false;
-                btn_Iniciar.Enabled = true;
-                erros_lbl.Text = "";
-                dica_lbl.Text = "";
-                pontos_lbl.Text = "";
-                // Perdeu
-                //animação de morte
+                FinalizarPartida("Você perdeu");
             }
 
         }
+
+        // Encerra a partida (vitória ou derrota): para o cronômetro, avisa o jogador e libera a tela
+        private void FinalizarPartida(string mensagem)
+        {
+            tmrTempo.Stop();
+            partidaEmAndamento = false;   // antes do MessageBox, que é modal
+
+            MessageBox.Show(mensagem);
+
+            tpCadastro.Enabled = true;
+            tpListagem.Enabled = true;
+            btn_Iniciar.Enabled = true;
+            erros_lbl.Text = "";
+            dica_lbl.Text = "";
+            pontos_lbl.Text = "";
+        }
+
         private bool Ganhou()
         {
             for (int i = 0; i < dataGridView1.ColumnCount; i++)
@@ -393,25 +391,23 @@ namespace apListaLigada
                     return false; // Se alguma célula estiver vazia, a palavra ainda não foi completada
                 }
             }
-            
+
             return true; // Todas as células estão preenchidas
         }
-        
-
-
 
         private void Letra_Click(object sender, EventArgs e)
         {
-            
+            if (!partidaEmAndamento)
+                return;   // letras só valem durante a partida
+
             Button botaoClicado = sender as Button;
-            string palavraSelecionada = lista1.Atual.Info.TxtPalavra.Trim().ToUpper();
             botaoClicado.Enabled = false; // Desabilitar botão após clique
             char letra = botaoClicado.Text.ToUpper()[0]; // Pegar a letra (já está em maiúscula nos botões)
             bool acertouLetra = false;
-            for (int i = 0; i < palavraSelecionada.Length; i++)
+            for (int i = 0; i < palavraSecreta.Length; i++)
             {
-                // Compara a letra clicada com a letra na palavra (já sem acentos e maiúscula)
-                if (palavraSelecionada[i] == letra)
+                // Compara a letra clicada com a letra na palavra (já maiúscula)
+                if (palavraSecreta[i] == letra)
                 {
                     if (dataGridView1 != null) dataGridView1.Rows[0].Cells[i].Value = letra.ToString();
                     acertouLetra = true;
@@ -420,68 +416,30 @@ namespace apListaLigada
 
             if (acertouLetra)
             {
-                
                 Pontuou(1); // Ganha 1 ponto por letra correta (primeira vez)
                 if (Ganhou() == true)
                 {
-                    tmrTempo.Stop(); // Parar o cronômetro se ganhou
-                    MessageBox.Show("Parabens você acertou");
-                    tpCadastro.Enabled = false;
-                    tpListagem.Enabled = false;
-                    btn_Iniciar.Enabled = true;
-                    erros_lbl.Text = "";
-                    dica_lbl.Text = "";
-                    pontos_lbl.Text = "";
+                    FinalizarPartida("Parabens você acertou");
                 }// Verificar condição de vitória
-                
             }
             else
             {
-                tmrTempo.Stop(); // Parar o cronômetro se errou
                 Pontuou(-1); // Perde 1 ponto por erro
                 Errou(1);
             }
-
-        }
-
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dica_Click(object sender, EventArgs e)
-        {
-            
-
         }
 
         private void dica_chk_CheckedChanged(object sender, EventArgs e)
         {
             if (dica_chk.Checked)
             {
-                dica_lbl.Text = lista1.Atual.Info.TxtDica;
-
-                //inicio do cronometro
-
-                tempo_lbl.Text = tempoRestante.ToString() + "s";
-                tmrTempo.Interval = 1000;
-                tmrTempo.Start();
+                if (!partidaEmAndamento)
+                {
+                    dica_chk.Checked = false;   // a dica só existe durante a partida
+                    return;
+                }
+                dica_lbl.Text = dicaSecreta;    // o cronômetro já está correndo desde o início da partida
             }
-            else {
-                tmrTempo.Stop();
-            }
-
-        }
-
-        private void dica_lbl_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pontos_lbl_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void tmrTempo_Tick(object sender, EventArgs e)
@@ -489,13 +447,11 @@ namespace apListaLigada
             tempoRestante--; // Para o tempo ir diminuindo a cada segundo
             tempo_lbl.Text = tempoRestante.ToString() + "s";
 
-            if (tempoRestante == 0) // Tempo esgotado
+            if (tempoRestante <= 0) // Tempo esgotado: o jogador perde a partida
             {
-                tmrTempo.Stop();
                 tempo_lbl.Text = "Tempo esgotado!";
-                Ganhou();
+                FinalizarPartida($"Tempo esgotado! Você perdeu. A palavra era: {palavraSecreta}");
             }
-            
         }
     }
 }

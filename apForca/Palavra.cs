@@ -22,14 +22,15 @@ public class Palavra : IComparable<Palavra>, IRegistro
     get => txtPalavra;
     set
     {
-      if (value.Length >= 3 && value.Length  <= 30)
-         txtPalavra = value.Substring(0, value.Length).PadRight(tamanhoPalavra, ' ');
-      else if(txtPalavra.Length < 3)
+      // normaliza (sem espaços nas pontas, minúscula) para "Gato" e "gato" serem a mesma palavra
+      string palavraNormalizada = (value ?? "").Trim().ToLower();
+
+      if (palavraNormalizada.Length < 3)
         throw new Exception("Palavra muito pequena, insira no minimo 3 caracteres");
-            else if(txtPalavra.Length > 30)
-            {
-                throw new Exception("Palavra muito grande, insira no maximo 30 caracteres");
-            }
+      if (palavraNormalizada.Length > tamanhoPalavra)
+        throw new Exception($"Palavra muito grande, insira no maximo {tamanhoPalavra} caracteres");
+
+      txtPalavra = palavraNormalizada.PadRight(tamanhoPalavra, ' ');
     }
   }
 
@@ -38,13 +39,15 @@ public class Palavra : IComparable<Palavra>, IRegistro
     get => dica;
     set
     {
-            dica = value.Substring(0, value.Length);
+      dica = value ?? "";
     }
   }
   
 
   public Palavra(string linhaDeDados)
   {
+    // completa linhas curtas para não estourar o Substring
+    linhaDeDados = linhaDeDados.PadRight(inicioDica);
     TxtPalavra = linhaDeDados.Substring(inicioPalavra, tamanhoPalavra);
     TxtDica = linhaDeDados.Substring(inicioDica);
     

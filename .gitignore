@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Saída de compilação
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.exe
+*.pdb
+*.cache
+
+# Pacotes e resultados de teste
+packages/
+TestResults/
+
+# Arquivos do sistema operacional
+Thumbs.db
+.DS_Store
